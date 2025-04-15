@@ -56,7 +56,7 @@ def register(request):
 def getUser(request):
     try:
         user = request.user
-        return JsonResponse({'status': 'success', 'username': user.username, 'email': user.email})
+        return JsonResponse({'status': 'success', 'username': user.username})
     except:
         return JsonResponse({'status': 'error', 'message': 'User not found'})
 
@@ -77,17 +77,3 @@ def changePassword(request):
         return JsonResponse({'status': 'success'})
     else:
         return JsonResponse({'status': 'error', 'message': 'Invalid old password'})
-
-
-@require_http_methods(["POST"])
-@csrf_exempt
-def changeEmail(request):
-    try:
-        newEmail = request.POST['newEmail']
-    except KeyError:
-        return JsonResponse({'status': 'error', 'message': 'Missing new email'})
-
-    user = request.user
-    user.email = newEmail
-    user.save()
-    return JsonResponse({'status': 'success'})
