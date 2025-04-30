@@ -2,7 +2,7 @@ from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
 
 
-@require_http_methods(["PUT"])
+@require_http_methods(["POST"])
 @csrf_exempt
 def createModule(request):
     pass
@@ -20,7 +20,7 @@ def getModule(request):
     pass
 
 
-@require_http_methods(["POST"])
+@require_http_methods(["PUT"])
 @csrf_exempt
 def updateModule(request):
     pass

@@ -32,7 +32,7 @@ def logoutFromApp(request):
         return JsonResponse({'status': 'error', 'message': 'Logout failed'})
 
 
-@require_http_methods(["PUT"])
+@require_http_methods(["POST"])
 @csrf_exempt
 def register(request):
     try:
