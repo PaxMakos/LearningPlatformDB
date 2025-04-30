@@ -2,7 +2,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
 
-from LearningPlatformDB.models import Course
+from LearningPlatformDB.models import Course, CourseModule, CourseQuiz
 
 
 @require_http_methods(["POST"])
@@ -39,34 +39,127 @@ def createCourse(request):
 @require_http_methods(["GET"])
 @csrf_exempt
 def getAllCourses(request):
-    pass
+    try:
+        courses = Course.objects.all()
+        course_list = [
+            {
+                "course_ID": course.course_ID,
+                "course_name": course.course_name,
+                "course_description": course.course_description,
+                "course_price": str(course.course_price),
+                "course_practical": course.course_practical,
+                "course_practical_location": course.course_practical_location
+            }
+            for course in courses
+        ]
+        return JsonResponse(course_list, safe=False, status=200)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["GET"])
 @csrf_exempt
 def getCourse(request):
-    pass
+    try:
+        course_id = request.GET.get('course_ID')
+        course = Course.objects.get(course_ID=course_id)
+        course_data = {
+            "course_ID": course.course_ID,
+            "course_name": course.course_name,
+            "course_description": course.course_description,
+            "course_price": str(course.course_price),
+            "course_practical": course.course_practical,
+            "course_practical_location": course.course_practical_location
+        }
+        return JsonResponse(course_data, status=200)
+    except Course.DoesNotExist:
+        return JsonResponse({"error": "Course not found"}, status=404)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["PUT"])
 @csrf_exempt
 def updateCourse(request):
-    pass
+    try:
+        course_id = request.POST.get('course_ID')
+        course = Course.objects.get(course_ID=course_id)
+
+        name = request.POST.get('name', course.course_name)
+        description = request.POST.get('description', course.course_description)
+        price = request.POST.get('price', course.course_price)
+        practical = True if request.POST.get('practical') == 'true' else course.course_practical
+        practical_location = request.POST.get('practical_location', course.course_practical_location)
+
+        course.course_name = name
+        course.course_description = description
+        course.course_price = price
+        course.course_practical = practical
+        course.course_practical_location = practical_location
+        course.save()
+
+        return JsonResponse({"message": "Course updated successfully"}, status=200)
+    except Course.DoesNotExist:
+        return JsonResponse({"error": "Course not found"}, status=404)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["DELETE"])
 @csrf_exempt
 def deleteCourse(request):
-    pass
+    try:
+        course_id = request.POST.get('course_ID')
+        course = Course.objects.get(course_ID=course_id)
+        course.delete()
+        return JsonResponse({"message": "Course deleted successfully"}, status=200)
+    except Course.DoesNotExist:
+        return JsonResponse({"error": "Course not found"}, status=404)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["GET"])
 @csrf_exempt
 def getCourseModules(request):
-    pass
+    try:
+        course = Course.objects.get(course_ID=request.GET.get('course_ID'))
+        courseModules = CourseModule.objects.filter(course=course)
+
+        module_list = [
+            {
+                "module_ID": module.module_ID,
+                "module_name": module.module_name,
+                "module_description": module.module_description
+            }
+            for module in courseModules
+        ]
+
+        return JsonResponse(module_list, safe=False, status=200)
+    except Course.DoesNotExist:
+        return JsonResponse({"error": "Course not found"}, status=404)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["GET"])
 @csrf_exempt
 def getCourseQuizzes(request):
-    pass
+    try:
+        course = Course.objects.get(course_ID=request.GET.get('course_ID'))
+        courseQuizzes = CourseQuiz.objects.filter(course=course)
+
+        quiz_list = [
+            {
+                "quiz_ID": quiz.quiz_ID,
+                "quiz_name": quiz.quiz_name,
+                "quiz_description": quiz.quiz_description
+            }
+            for quiz in courseQuizzes
+        ]
+
+        return JsonResponse(quiz_list, safe=False, status=200)
+    except Course.DoesNotExist:
+        return JsonResponse({"error": "Course not found"}, status=404)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
