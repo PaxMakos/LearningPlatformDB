@@ -1,6 +1,10 @@
+from django.contrib.auth.models import User
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
+from datetime import date
+
+from LearningPlatformDB.models import UserProfile, Course, Enrollment
 
 
 @require_http_methods(["POST"])
@@ -15,52 +19,202 @@ def createUserProfile(request):
         if not username:
             return JsonResponse({"error": "Missing fields"}, status=400)
 
+        UserProfile.create(
+            user = User.objects.get(username = username),
+            profile_picture = profile_picture,
+            user_name = user_name,
+            user_surname = user_surname
+        )
+
+        return JsonResponse({"message": "User profile created successfully"}, status=201)
+    except KeyError as e:
+        return JsonResponse({"error": f"Missing field: {str(e)}"}, status=400)
+    except ValueError as e:
+        return JsonResponse({"error": f"Invalid value: {str(e)}"}, status=400)
+    except TypeError as e:
+        return JsonResponse({"error": f"Type error: {str(e)}"}, status=400)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
+
 
 @require_http_methods(["GET"])
 @csrf_exempt
 def getAllUserProfiles(request):
-    pass
+    try:
+        user_profiles = UserProfile.objects.all()
+        user_profile_list = [
+            {
+                "userProfile_ID": user_profile.userProfile_ID,
+                "user_name": user_profile.user_name,
+                "user_surname": user_profile.user_surname,
+                "profile_picture": user_profile.profile_picture.url if user_profile.profile_picture else None
+            }
+            for user_profile in user_profiles
+        ]
+        return JsonResponse(user_profile_list, safe=False, status=200)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["GET"])
 @csrf_exempt
 def getUserProfile(request):
-    pass
+    try:
+        user_id = request.GET.get('userProfile_ID')
+        user_profile = UserProfile.objects.get(user_ID=user_id)
+        user_profile_data = {
+            "userProfile_ID": user_profile.userProfile_ID,
+            "user_name": user_profile.user_name,
+            "user_surname": user_profile.user_surname,
+            "profile_picture": user_profile.profile_picture.url if user_profile.profile_picture else None
+        }
+        return JsonResponse(user_profile_data, status=200)
+    except UserProfile.DoesNotExist:
+        return JsonResponse({"error": "User profile not found"}, status=404)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["PUT"])
 @csrf_exempt
 def updateUserProfile(request):
-    pass
+    try:
+        userProfile_id = request.POST.get('userProfile_ID')
+        user_profile = UserProfile.objects.get(userProfile_ID=userProfile_id)
+
+        user_name = request.POST.get('user_name')
+        user_surname = request.POST.get('user_surname')
+        profile_picture = request.FILES.get('profile_picture')
+
+        if profile_picture:
+            user_profile.profile_picture = profile_picture
+        if user_name:
+            user_profile.user_name = user_name
+        if user_surname:
+            user_profile.user_surname = user_surname
+
+        user_profile.save()
+
+        return JsonResponse({"message": "User profile updated successfully"}, status=200)
+    except KeyError as e:
+        return JsonResponse({"error": f"Missing field: {str(e)}"}, status=400)
+    except ValueError as e:
+        return JsonResponse({"error": f"Invalid value: {str(e)}"}, status=400)
+    except TypeError as e:
+        return JsonResponse({"error": f"Type error: {str(e)}"}, status=400)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["DELETE"])
 @csrf_exempt
 def deleteUserProfile(request):
-    pass
+    try:
+        userProfile_id = request.POST.get('userProfile_ID')
+        user_profile = UserProfile.objects.get(userProfile_ID=userProfile_id)
+        user_profile.delete()
+        return JsonResponse({"message": "User profile deleted successfully"}, status=200)
+    except UserProfile.DoesNotExist:
+        return JsonResponse({"error": "User profile not found"}, status=404)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["POST"])
 @csrf_exempt
 def enrollUserInCourse(request):
-    pass
+    try:
+        userProfile_id = request.POST.get('userProfile_ID')
+        course_id = request.POST.get('course_ID')
+
+        if not userProfile_id or not course_id:
+            return JsonResponse({"error": "Missing fields"}, status=400)
+
+        enrollment_date = date.today()
+        user = UserProfile.objects.get(userProfile_ID=userProfile_id)
+        course = Course.objects.get(course_ID=course_id)
+
+        Enrollment.create(
+            user=user,
+            course=course,
+            enrollment_date=enrollment_date,
+            user_progress=0,
+            user_progress_details="{}"
+        )
+
+        return JsonResponse({"message": "User enrolled in course successfully"}, status=201)
+    except KeyError as e:
+        return JsonResponse({"error": f"Missing field: {str(e)}"}, status=400)
+    except ValueError as e:
+        return JsonResponse({"error": f"Invalid value: {str(e)}"}, status=400)
+    except TypeError as e:
+        return JsonResponse({"error": f"Type error: {str(e)}"}, status=400)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["PUT"])
 @csrf_exempt
 def updateUserInCourse(request):
-    pass
+    try:
+        userProfile_id = request.POST.get('userProfile_ID')
+        course_id = request.POST.get('course_ID')
+        user_progress = int(request.POST.get('user_progress', 0))
+        user_progress_details = request.POST.get('user_progress_details', "{}")
+
+        enrollment = Enrollment.objects.get(user__userProfile_ID=userProfile_id, course__course_ID=course_id)
+
+        if user_progress:
+            enrollment.user_progress = user_progress
+        if user_progress_details:
+            enrollment.user_progress_details = user_progress_details
+
+        enrollment.save()
+
+        return JsonResponse({"message": "User progress updated successfully"}, status=200)
+    except Enrollment.DoesNotExist:
+        return JsonResponse({"error": "Enrollment not found"}, status=404)
+    except KeyError as e:
+        return JsonResponse({"error": f"Missing field: {str(e)}"}, status=400)
+    except ValueError as e:
+        return JsonResponse({"error": f"Invalid value: {str(e)}"}, status=400)
+    except TypeError as e:
+        return JsonResponse({"error": f"Type error: {str(e)}"}, status=400)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["DELETE"])
 @csrf_exempt
 def deleteUserFromCourse(request):
-    pass
+    try:
+        userProfile_id = request.POST.get('userProfile_ID')
+        course_id = request.POST.get('course_ID')
+        enrollment = Enrollment.objects.get(user__userProfile_ID=userProfile_id, course__course_ID=course_id)
+        enrollment.delete()
+        return JsonResponse({"message": "User unenrolled from course successfully"}, status=200)
+    except Enrollment.DoesNotExist:
+        return JsonResponse({"error": "Enrollment not found"}, status=404)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
 
 
 @require_http_methods(["GET"])
 @csrf_exempt
 def getUserCourses(request):
-    pass
-
-
+    try:
+        userProfile_id = request.GET.get('userProfile_ID')
+        enrollments = Enrollment.objects.filter(user__userProfile_ID=userProfile_id)
+        courses = [
+            {
+                "course_ID": enrollment.course.course_ID,
+                "course_name": enrollment.course.course_name,
+                "enrollment_date": enrollment.enrollment_date,
+                "user_progress": enrollment.user_progress,
+                "user_progress_details": enrollment.user_progress_details
+            }
+            for enrollment in enrollments
+        ]
+        return JsonResponse(courses, safe=False, status=200)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
