@@ -118,10 +118,17 @@ def profileUploadTo(instance, filename):
     return f"profile_pictures/{instance.user.username}/{filename}"
 
 class UserProfile(models.Model):
+    userProfile_ID = models.CharField(unique=True, null=True, blank=True)
     user = models.OneToOneField('auth.User', on_delete=models.CASCADE)
     profile_picture = models.ImageField(upload_to=profileUploadTo, null=True, blank=True)
     user_name = models.CharField(max_length=100, null=True, blank=True)
     user_surname = models.CharField(max_length=100, null=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        if not self.userProfile_ID:
+            last_user = UserProfile.objects.order_by('userProfile_ID').last()
+            self.user_ID = (last_user.userProfile_ID + 1) if last_user else 1
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.user.username}'s Profile"
