@@ -1,3 +1,4 @@
+from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
 
@@ -5,7 +6,14 @@ from django.views.decorators.csrf import csrf_exempt
 @require_http_methods(["POST"])
 @csrf_exempt
 def createUserProfile(request):
-    pass
+    try:
+        username = request.POST.get('username')
+        profile_picture = request.FILES.get('profile_picture')
+        user_name = request.POST.get('user_name')
+        user_surname = request.POST.get('user_surname')
+
+        if not username:
+            return JsonResponse({"error": "Missing fields"}, status=400)
 
 
 @require_http_methods(["GET"])

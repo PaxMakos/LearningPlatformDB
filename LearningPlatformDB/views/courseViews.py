@@ -91,16 +91,28 @@ def updateCourse(request):
         practical = True if request.POST.get('practical') == 'true' else course.course_practical
         practical_location = request.POST.get('practical_location', course.course_practical_location)
 
-        course.course_name = name
-        course.course_description = description
-        course.course_price = price
-        course.course_practical = practical
-        course.course_practical_location = practical_location
+        if name:
+            course.course_name = name
+        if description:
+            course.course_description = description
+        if price:
+            course.course_price = price
+        if practical is not None:
+            course.course_practical = practical
+        if practical_location:
+            course.course_practical_location = practical_location
+
         course.save()
 
         return JsonResponse({"message": "Course updated successfully"}, status=200)
     except Course.DoesNotExist:
         return JsonResponse({"error": "Course not found"}, status=404)
+    except KeyError as e:
+        return JsonResponse({"error": f"Missing field: {str(e)}"}, status=400)
+    except ValueError as e:
+        return JsonResponse({"error": f"Invalid value: {str(e)}"}, status=400)
+    except TypeError as e:
+        return JsonResponse({"error": f"Type error: {str(e)}"}, status=400)
     except Exception as e:
         return JsonResponse({"error": str(e)}, status=400)
 
@@ -128,11 +140,11 @@ def getCourseModules(request):
 
         module_list = [
             {
-                "module_ID": module.module_ID,
-                "module_name": module.module_name,
-                "module_description": module.module_description
+                "module_ID": courseModule.module.module_ID,
+                "module_name": courseModule.module.module_name,
+                "order_number": courseModule.order_number
             }
-            for module in courseModules
+            for courseModule in courseModules
         ]
 
         return JsonResponse(module_list, safe=False, status=200)
@@ -151,11 +163,11 @@ def getCourseQuizzes(request):
 
         quiz_list = [
             {
-                "quiz_ID": quiz.quiz_ID,
-                "quiz_name": quiz.quiz_name,
-                "quiz_description": quiz.quiz_description
+                "quiz_ID": courseQuiz.quiz.quiz_ID,
+                "quiz_name": courseQuiz.quiz.quiz_name,
+                "order_number": courseQuiz.order_number
             }
-            for quiz in courseQuizzes
+            for courseQuiz in courseQuizzes
         ]
 
         return JsonResponse(quiz_list, safe=False, status=200)
