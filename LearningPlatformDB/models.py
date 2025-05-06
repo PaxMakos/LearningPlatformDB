@@ -1,3 +1,5 @@
+import os
+
 from django.db import models
 
 
@@ -33,16 +35,18 @@ class Module(models.Model):
     def __str__(self):
         return self.module_name
 
+def lessonUploadTo(instance, filename):
+    return f"lessons/{instance.lesson_ID}/{filename}"
 
 class Lesson(models.Model):
-    course_ID = models.CharField(unique=True, null=True, blank=True)
+    lesson_ID = models.CharField(unique=True, null=True, blank=True)
     lesson_name = models.CharField(max_length=100)
-    lesson_content = models.TextField()
+    lesson_content = models.FileField(upload_to=lessonUploadTo)
 
     def save(self, *args, **kwargs):
-        if not self.course_ID:
-            last_lesson = Lesson.objects.order_by('course_ID').last()
-            self.course_ID = (last_lesson.course_ID + 1) if last_lesson else 1
+        if not self.lesson_ID:
+            last_lesson = Lesson.objects.order_by('lesson_ID').last()
+            self.lesson_ID = (last_lesson.lesson_ID + 1) if last_lesson else 1
         super().save(*args, **kwargs)
 
     def __str__(self):
@@ -110,9 +114,12 @@ class ModuleLesson(models.Model):
         return f"{self.module} - {self.lesson}"
 
 
+def profileUploadTo(instance, filename):
+    return f"profile_pictures/{instance.user.username}/{filename}"
+
 class UserProfile(models.Model):
     user = models.OneToOneField('auth.User', on_delete=models.CASCADE)
-    profile_picture = models.ImageField(upload_to='profile_pictures/', null=True, blank=True)
+    profile_picture = models.ImageField(upload_to=profileUploadTo, null=True, blank=True)
     user_name = models.CharField(max_length=100, null=True, blank=True)
     user_surname = models.CharField(max_length=100, null=True, blank=True)
 
