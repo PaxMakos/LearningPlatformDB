@@ -1,5 +1,5 @@
 from django.urls import path
-from views import authViews, courseViews, moduleViews, lessonViews, quizViews, questionViews, userProfileViews, assignmentViews
+from .views import authViews, courseViews, moduleViews, lessonViews, quizViews, questionViews, userProfileViews, assignmentViews
 
 urlpatterns = [
     path('login/', authViews.loginToApp, name='login'),
