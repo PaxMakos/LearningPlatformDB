@@ -4,7 +4,7 @@ from django.db import models
 
 
 class Course(models.Model):
-    course_ID = models.CharField(unique=True, null=True, blank=True)
+    course_ID = models.IntegerField(unique=True, null=True, blank=True)
     course_name = models.CharField(max_length=100)
     course_description = models.TextField()
     course_price = models.DecimalField(max_digits=10, decimal_places=2)
@@ -22,7 +22,7 @@ class Course(models.Model):
 
 
 class Module(models.Model):
-    module_ID = models.CharField(unique=True, null=True, blank=True)
+    module_ID = models.IntegerField(unique=True, null=True, blank=True)
     module_name = models.CharField(max_length=100)
     module_description = models.TextField()
 
@@ -39,7 +39,7 @@ def lessonUploadTo(instance, filename):
     return f"lessons/{instance.lesson_ID}/{filename}"
 
 class Lesson(models.Model):
-    lesson_ID = models.CharField(unique=True, null=True, blank=True)
+    lesson_ID = models.IntegerField(unique=True, null=True, blank=True)
     lesson_name = models.CharField(max_length=100)
     lesson_content = models.FileField(upload_to=lessonUploadTo)
 
@@ -54,7 +54,7 @@ class Lesson(models.Model):
 
 
 class Quiz(models.Model):
-    quiz_ID = models.CharField(unique=True, null=True, blank=True)
+    quiz_ID = models.IntegerField(unique=True, null=True, blank=True)
     quiz_name = models.CharField(max_length=100)
     quiz_description = models.TextField()
     quiz_questions = models.IntegerField(default=0)
@@ -71,7 +71,7 @@ class Quiz(models.Model):
 
 
 class QuizQuestion(models.Model):
-    question_ID = models.CharField(unique=True, null=True, blank=True)
+    question_ID = models.IntegerField(unique=True, null=True, blank=True)
     quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE)
     question_text = models.TextField()
     answer_choices = models.JSONField()  # Store answer choices as JSON
@@ -118,7 +118,7 @@ def profileUploadTo(instance, filename):
     return f"profile_pictures/{instance.user.username}/{filename}"
 
 class UserProfile(models.Model):
-    userProfile_ID = models.CharField(unique=True, null=True, blank=True)
+    userProfile_ID = models.IntegerField(unique=True, null=True, blank=True)
     user = models.OneToOneField('auth.User', on_delete=models.CASCADE)
     profile_picture = models.ImageField(upload_to=profileUploadTo, null=True, blank=True)
     user_name = models.CharField(max_length=100, null=True, blank=True)
