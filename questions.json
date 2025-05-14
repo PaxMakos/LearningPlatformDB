@@ -1,0 +1,1153 @@
+[{
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 1,
+        "fields": {
+            "question_ID": 1,
+            "quiz": 1,
+            "question_text": "Co to jest Python?",
+            "answer_choices": {
+                "a": "Język programowania",
+                "b": "Gatunek węża",
+                "c": "System operacyjny",
+                "d": "Framework webowy"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 2,
+        "fields": {
+            "question_ID": 2,
+            "quiz": 1,
+            "question_text": "Jaką metodę używamy do wypisywania tekstu w Pythonie?",
+            "answer_choices": {
+                "a": "echo()",
+                "b": "print()",
+                "c": "write()",
+                "d": "output()"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 3,
+        "fields": {
+            "question_ID": 3,
+            "quiz": 2,
+            "question_text": "Co oznacza PEP8 w Pythonie?",
+            "answer_choices": {
+                "a": "Narzędzie do debugowania",
+                "b": "Zbiór zasad stylu kodu",
+                "c": "Biblioteka do analizy danych",
+                "d": "Framework do testowania"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 4,
+        "fields": {
+            "question_ID": 4,
+            "quiz": 2,
+            "question_text": "Jaką strukturę danych reprezentuje lista w Pythonie?",
+            "answer_choices": {
+                "a": "Nieuporządkowany zbiór",
+                "b": "Uporządkowana sekwencja",
+                "c": "Klucz-wartość",
+                "d": "Stała tablica"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 5,
+        "fields": {
+            "question_ID": 5,
+            "quiz": 3,
+            "question_text": "Co to jest Django?",
+            "answer_choices": {
+                "a": "Framework webowy",
+                "b": "Język programowania",
+                "c": "System operacyjny",
+                "d": "Biblioteka do analizy danych"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 6,
+        "fields": {
+            "question_ID": 6,
+            "quiz": 3,
+            "question_text": "Jaką komendę używamy do migracji w Django?",
+            "answer_choices": {
+                "a": "python manage.py migrate",
+                "b": "python manage.py makemigrations",
+                "c": "python manage.py runserver",
+                "d": "python manage.py collectstatic"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 7,
+        "fields": {
+            "question_ID": 7,
+            "quiz": 2,
+            "question_text": "Jakie jest domyślne rozszerzenie plików w Pythonie?",
+            "answer_choices": {
+                "a": ".py",
+                "b": ".txt",
+                "c": ".exe",
+                "d": ".java"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 8,
+        "fields": {
+            "question_ID": 8,
+            "quiz": 2,
+            "question_text": "Która funkcja w Pythonie służy do konwersji na typ całkowity?",
+            "answer_choices": {
+                "a": "str()",
+                "b": "int()",
+                "c": "float()",
+                "d": "bool()"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 9,
+        "fields": {
+            "question_ID": 9,
+            "quiz": 3,
+            "question_text": "Jaką komendę używamy do uruchomienia serwera w Django?",
+            "answer_choices": {
+                "a": "python manage.py runserver",
+                "b": "python manage.py startapp",
+                "c": "python manage.py makemigrations",
+                "d": "python manage.py migrate"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 10,
+        "fields": {
+            "question_ID": 10,
+            "quiz": 3,
+            "question_text": "Który plik w Django zawiera konfigurację URL?",
+            "answer_choices": {
+                "a": "models.py",
+                "b": "views.py",
+                "c": "urls.py",
+                "d": "settings.py"
+            },
+            "correct_answer": "c"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 11,
+        "fields": {
+            "question_ID": 11,
+            "quiz": 4,
+            "question_text": "Który operator w JavaScript służy do porównania wartości i typu?",
+            "answer_choices": {
+                "a": "==",
+                "b": "===",
+                "c": "!=",
+                "d": "!=="
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 12,
+        "fields": {
+            "question_ID": 12,
+            "quiz": 4,
+            "question_text": "Jaką metodę używamy do dodania elementu na końcu tablicy w JavaScript?",
+            "answer_choices": {
+                "a": "push()",
+                "b": "pop()",
+                "c": "shift()",
+                "d": "unshift()"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 13,
+        "fields": {
+            "question_ID": 13,
+            "quiz": 4,
+            "question_text": "Jaką metodę używamy do usunięcia ostatniego elementu tablicy w JavaScript?",
+            "answer_choices": {
+                "a": "push()",
+                "b": "pop()",
+                "c": "shift()",
+                "d": "unshift()"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 14,
+        "fields": {
+            "question_ID": 14,
+            "quiz": 5,
+            "question_text": "Co to jest JSX w React?",
+            "answer_choices": {
+                "a": "Rozszerzenie JavaScript",
+                "b": "Biblioteka CSS",
+                "c": "Framework backendowy",
+                "d": "System zarządzania bazą danych"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 15,
+        "fields": {
+            "question_ID": 15,
+            "quiz": 5,
+            "question_text": "Jaką metodę w React używamy do ustawiania stanu komponentu?",
+            "answer_choices": {
+                "a": "setState()",
+                "b": "useState()",
+                "c": "updateState()",
+                "d": "changeState()"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 16,
+        "fields": {
+            "question_ID": 16,
+            "quiz": 6,
+            "question_text": "Jaką komendę SQL używamy do pobrania danych z tabeli?",
+            "answer_choices": {
+                "a": "SELECT",
+                "b": "INSERT",
+                "c": "UPDATE",
+                "d": "DELETE"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 17,
+        "fields": {
+            "question_ID": 17,
+            "quiz": 6,
+            "question_text": "Jaką komendę SQL używamy do dodania nowego wiersza do tabeli?",
+            "answer_choices": {
+                "a": "SELECT",
+                "b": "INSERT",
+                "c": "UPDATE",
+                "d": "DELETE"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 18,
+        "fields": {
+            "question_ID": 18,
+            "quiz": 7,
+            "question_text": "Co to jest klucz główny (primary key) w SQL?",
+            "answer_choices": {
+                "a": "Kolumna, która identyfikuje unikalnie każdy wiersz",
+                "b": "Kolumna, która przechowuje dane tekstowe",
+                "c": "Kolumna, która przechowuje dane liczbowe",
+                "d": "Kolumna, która przechowuje daty"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 19,
+        "fields": {
+            "question_ID": 19,
+            "quiz": 7,
+            "question_text": "Jaką komendę SQL używamy do usunięcia tabeli?",
+            "answer_choices": {
+                "a": "DROP TABLE",
+                "b": "DELETE TABLE",
+                "c": "REMOVE TABLE",
+                "d": "CLEAR TABLE"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 20,
+        "fields": {
+            "question_ID": 20,
+            "quiz": 8,
+            "question_text": "Co to jest regresja liniowa w Machine Learning?",
+            "answer_choices": {
+                "a": "Model klasyfikacji",
+                "b": "Model regresji",
+                "c": "Model klastrowania",
+                "d": "Model redukcji wymiarów"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 21,
+        "fields": {
+            "question_ID": 21,
+            "quiz": 8,
+            "question_text": "Jaką metodę używamy do podziału zbioru danych na zbiór treningowy i testowy?",
+            "answer_choices": {
+                "a": "train_test_split()",
+                "b": "split_data()",
+                "c": "data_partition()",
+                "d": "train_split()"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 22,
+        "fields": {
+            "question_ID": 22,
+            "quiz": 9,
+            "question_text": "Co to jest analiza eksploracyjna danych (EDA)?",
+            "answer_choices": {
+                "a": "Proces czyszczenia danych",
+                "b": "Proces wizualizacji danych",
+                "c": "Proces analizy statystycznej",
+                "d": "Proces odkrywania wzorców w danych"
+            },
+            "correct_answer": "d"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 23,
+        "fields": {
+            "question_ID": 23,
+            "quiz": 9,
+            "question_text": "Jaką bibliotekę w Pythonie używamy do analizy danych?",
+            "answer_choices": {
+                "a": "NumPy",
+                "b": "Pandas",
+                "c": "Matplotlib",
+                "d": "Seaborn"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+       "model": "LearningPlatformDB.quizquestion",
+        "pk": 24,
+        "fields": {
+            "question_ID": 24,
+            "quiz": 10,
+            "question_text": "Co to jest DevOps?",
+            "answer_choices": {
+                "a": "Metodyka zarządzania projektami",
+                "b": "Zestaw narzędzi do programowania",
+                "c": "Kultura współpracy między zespołami deweloperskimi i operacyjnymi",
+                "d": "System kontroli wersji"
+            },
+            "correct_answer": "c"
+        }
+    },
+    {
+       "model": "LearningPlatformDB.quizquestion",
+        "pk": 25,
+        "fields": {
+            "question_ID": 25,
+            "quiz": 10,
+            "question_text": "Jaką metodę używamy do ciągłej integracji?",
+            "answer_choices": {
+                "a": "CI/CD",
+                "b": "Git",
+                "c": "Docker",
+                "d": "Kubernetes"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 26,
+        "fields": {
+            "question_ID": 26,
+            "quiz": 10,
+            "question_text": "Które narzędzie jest używane w DevOps do zarządzania kontenerami?",
+            "answer_choices": {
+                "a": "Docker",
+                "b": "Git",
+                "c": "Jenkins",
+                "d": "Ansible"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 27,
+        "fields": {
+            "question_ID": 27,
+            "quiz": 11,
+            "question_text": "Jaką strukturę HTML używamy do tworzenia listy uporządkowanej?",
+            "answer_choices": {
+                "a": "<ul>",
+                "b": "<ol>",
+                "c": "<li>",
+                "d": "<dl>"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 28,
+        "fields": {
+            "question_ID": 28,
+            "quiz": 11,
+            "question_text": "Który znacznik HTML służy do wstawiania obrazów?",
+            "answer_choices": {
+                "a": "<img>",
+                "b": "<picture>",
+                "c": "<src>",
+                "d": "<image>"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 29,
+        "fields": {
+            "question_ID": 29,
+            "quiz": 12,
+            "question_text": "Jaką właściwość CSS używamy do zmiany koloru tekstu?",
+            "answer_choices": {
+                "a": "color",
+                "b": "background-color",
+                "c": "text-color",
+                "d": "font-color"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 30,
+        "fields": {
+            "question_ID": 30,
+            "quiz": 12,
+            "question_text": "Która właściwość CSS służy do ustawienia marginesu zewnętrznego elementu?",
+            "answer_choices": {
+                "a": "padding",
+                "b": "margin",
+                "c": "border",
+                "d": "spacing"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 31,
+        "fields": {
+            "question_ID": 31,
+            "quiz": 13,
+            "question_text": "Jaką komendę Git używamy do klonowania repozytorium?",
+            "answer_choices": {
+                "a": "git clone",
+                "b": "git pull",
+                "c": "git fetch",
+                "d": "git init"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 32,
+        "fields": {
+            "question_ID": 32,
+            "quiz": 13,
+            "question_text": "Która komenda Git służy do tworzenia nowej gałęzi?",
+            "answer_choices": {
+                "a": "git branch",
+                "b": "git checkout",
+                "c": "git merge",
+                "d": "git commit"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 33,
+        "fields": {
+            "question_ID": 33,
+            "quiz": 14,
+            "question_text": "Jaką komendę w Linuxie używamy do wyświetlenia zawartości katalogu?",
+            "answer_choices": {
+                "a": "ls",
+                "b": "cd",
+                "c": "pwd",
+                "d": "mkdir"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 34,
+        "fields": {
+            "question_ID": 34,
+            "quiz": 14,
+            "question_text": "Która komenda w Linuxie służy do zmiany katalogu?",
+            "answer_choices": {
+                "a": "ls",
+                "b": "cd",
+                "c": "mv",
+                "d": "rm"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 35,
+        "fields": {
+            "question_ID": 35,
+            "quiz": 15,
+            "question_text": "Co oznacza skrót IaaS w chmurze obliczeniowej?",
+            "answer_choices": {
+                "a": "Infrastructure as a Service",
+                "b": "Internet as a Service",
+                "c": "Integration as a Service",
+                "d": "Instance as a Service"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 36,
+        "fields": {
+            "question_ID": 36,
+            "quiz": 15,
+            "question_text": "Które narzędzie jest popularne w chmurze obliczeniowej?",
+            "answer_choices": {
+                "a": "AWS",
+                "b": "Docker",
+                "c": "Git",
+                "d": "React"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 37,
+        "fields": {
+            "question_ID": 37,
+            "quiz": 16,
+            "question_text": "Co to jest atak phishingowy?",
+            "answer_choices": {
+                "a": "Atak polegający na przechwytywaniu danych",
+                "b": "Atak polegający na podszywaniu się pod zaufane źródło",
+                "c": "Atak polegający na przeciążeniu serwera",
+                "d": "Atak polegający na modyfikacji danych"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 38,
+        "fields": {
+            "question_ID": 38,
+            "quiz": 16,
+            "question_text": "Które narzędzie służy do analizy bezpieczeństwa aplikacji?",
+            "answer_choices": {
+                "a": "Burp Suite",
+                "b": "Jenkins",
+                "c": "Kubernetes",
+                "d": "Pandas"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 39,
+        "fields": {
+            "question_ID": 39,
+            "quiz": 17,
+            "question_text": "Co to jest uczenie nienadzorowane w AI?",
+            "answer_choices": {
+                "a": "Uczenie z etykietami",
+                "b": "Uczenie bez etykiet",
+                "c": "Uczenie przez wzmacnianie",
+                "d": "Uczenie hybrydowe"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 40,
+        "fields": {
+            "question_ID": 40,
+            "quiz": 17,
+            "question_text": "Który algorytm jest używany w klastrowaniu?",
+            "answer_choices": {
+                "a": "K-Means",
+                "b": "Regresja liniowa",
+                "c": "Drzewa decyzyjne",
+                "d": "SVM"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 41,
+        "fields": {
+            "question_ID": 41,
+            "quiz": 18,
+            "question_text": "Co to jest średnia arytmetyczna?",
+            "answer_choices": {
+                "a": "Najczęściej występująca wartość",
+                "b": "Suma wartości podzielona przez ich liczbę",
+                "c": "Środkowa wartość w zbiorze",
+                "d": "Największa wartość w zbiorze"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 42,
+        "fields": {
+            "question_ID": 42,
+            "quiz": 18,
+            "question_text": "Które narzędzie służy do wizualizacji danych?",
+            "answer_choices": {
+                "a": "Matplotlib",
+                "b": "NumPy",
+                "c": "Scikit-learn",
+                "d": "TensorFlow"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 43,
+        "fields": {
+            "question_ID": 43,
+            "quiz": 19,
+            "question_text": "Co to jest stos w strukturach danych?",
+            "answer_choices": {
+                "a": "Kolejka FIFO",
+                "b": "Kolejka LIFO",
+                "c": "Lista dwukierunkowa",
+                "d": "Drzewo binarne"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 44,
+        "fields": {
+            "question_ID": 44,
+            "quiz": 19,
+            "question_text": "Który algorytm służy do sortowania?",
+            "answer_choices": {
+                "a": "Bubble Sort",
+                "b": "Dijkstra",
+                "c": "K-Means",
+                "d": "Backpropagation"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 45,
+        "fields": {
+            "question_ID": 45,
+            "quiz": 20,
+            "question_text": "Co to jest blockchain?",
+            "answer_choices": {
+                "a": "Rozproszona baza danych",
+                "b": "System operacyjny",
+                "c": "Framework webowy",
+                "d": "Język programowania"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 46,
+        "fields": {
+            "question_ID": 46,
+            "quiz": 20,
+            "question_text": "Które narzędzie jest używane w blockchain?",
+            "answer_choices": {
+                "a": "Ethereum",
+                "b": "Docker",
+                "c": "React",
+                "d": "Jenkins"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 47,
+        "fields": {
+            "question_ID": 47,
+            "quiz": 11,
+            "question_text": "Który znacznik HTML służy do tworzenia hiperłączy?",
+            "answer_choices": {
+                "a": "<a>",
+                "b": "<link>",
+                "c": "<href>",
+                "d": "<url>"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 48,
+        "fields": {
+            "question_ID": 48,
+            "quiz": 12,
+            "question_text": "Jaką właściwość CSS używamy do zmiany rozmiaru czcionki?",
+            "answer_choices": {
+                "a": "font-size",
+                "b": "text-size",
+                "c": "size",
+                "d": "font-weight"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 49,
+        "fields": {
+            "question_ID": 49,
+            "quiz": 13,
+            "question_text": "Która komenda Git służy do łączenia gałęzi?",
+            "answer_choices": {
+                "a": "git merge",
+                "b": "git branch",
+                "c": "git rebase",
+                "d": "git pull"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 50,
+        "fields": {
+            "question_ID": 50,
+            "quiz": 13,
+            "question_text": "Jaką komendę Git używamy do pobrania zmian z zdalnego repozytorium?",
+            "answer_choices": {
+                "a": "git pull",
+                "b": "git fetch",
+                "c": "git clone",
+                "d": "git push"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 51,
+        "fields": {
+            "question_ID": 51,
+            "quiz": 14,
+            "question_text": "Która komenda w Linuxie służy do usuwania plików?",
+            "answer_choices": {
+                "a": "rm",
+                "b": "mv",
+                "c": "cp",
+                "d": "touch"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 52,
+        "fields": {
+            "question_ID": 52,
+            "quiz": 14,
+            "question_text": "Jaką komendę w Linuxie używamy do tworzenia nowego katalogu?",
+            "answer_choices": {
+                "a": "mkdir",
+                "b": "rmdir",
+                "c": "touch",
+                "d": "ls"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 53,
+        "fields": {
+            "question_ID": 53,
+            "quiz": 15,
+            "question_text": "Co oznacza skrót PaaS w chmurze obliczeniowej?",
+            "answer_choices": {
+                "a": "Platform as a Service",
+                "b": "Process as a Service",
+                "c": "Programming as a Service",
+                "d": "Protocol as a Service"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 54,
+        "fields": {
+            "question_ID": 54,
+            "quiz": 15,
+            "question_text": "Które narzędzie służy do zarządzania infrastrukturą w chmurze?",
+            "answer_choices": {
+                "a": "Terraform",
+                "b": "Docker",
+                "c": "Kubernetes",
+                "d": "Ansible"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 55,
+        "fields": {
+            "question_ID": 55,
+            "quiz": 16,
+            "question_text": "Co to jest ransomware?",
+            "answer_choices": {
+                "a": "Rodzaj wirusa komputerowego",
+                "b": "Atak polegający na szyfrowaniu danych w celu wymuszenia okupu",
+                "c": "Oprogramowanie do ochrony danych",
+                "d": "Atak na serwery DNS"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 56,
+        "fields": {
+            "question_ID": 56,
+            "quiz": 16,
+            "question_text": "Które narzędzie służy do monitorowania bezpieczeństwa sieci?",
+            "answer_choices": {
+                "a": "Wireshark",
+                "b": "Postman",
+                "c": "Jenkins",
+                "d": "Figma"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 57,
+        "fields": {
+            "question_ID": 57,
+            "quiz": 17,
+            "question_text": "Co to jest sieć neuronowa?",
+            "answer_choices": {
+                "a": "Model matematyczny inspirowany działaniem ludzkiego mózgu",
+                "b": "Algorytm sortowania danych",
+                "c": "System operacyjny",
+                "d": "Protokół sieciowy"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 58,
+        "fields": {
+            "question_ID": 58,
+            "quiz": 17,
+            "question_text": "Który algorytm jest używany w uczeniu głębokim?",
+            "answer_choices": {
+                "a": "Gradient descent",
+                "b": "Bubble sort",
+                "c": "Dijkstra",
+                "d": "Kruskal"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 59,
+        "fields": {
+            "question_ID": 59,
+            "quiz": 18,
+            "question_text": "Co to jest mediana?",
+            "answer_choices": {
+                "a": "Średnia wartość danych",
+                "b": "Wartość środkowa w uporządkowanym zbiorze danych",
+                "c": "Najczęściej występująca wartość",
+                "d": "Największa wartość w zbiorze"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 60,
+        "fields": {
+            "question_ID": 60,
+            "quiz": 18,
+            "question_text": "Które narzędzie służy do analizy statystycznej?",
+            "answer_choices": {
+                "a": "SPSS",
+                "b": "Photoshop",
+                "c": "AutoCAD",
+                "d": "Unity"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 61,
+        "fields": {
+            "question_ID": 61,
+            "quiz": 19,
+            "question_text": "Co to jest kolejka w strukturach danych?",
+            "answer_choices": {
+                "a": "Struktura danych typu LIFO",
+                "b": "Struktura danych typu FIFO",
+                "c": "Struktura danych typu FILO",
+                "d": "Struktura danych typu LILO"
+            },
+            "correct_answer": "b"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 62,
+        "fields": {
+            "question_ID": 62,
+            "quiz": 19,
+            "question_text": "Który algorytm służy do wyszukiwania w grafie?",
+            "answer_choices": {
+                "a": "DFS",
+                "b": "Bubble sort",
+                "c": "Quick sort",
+                "d": "Merge sort"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 63,
+        "fields": {
+            "question_ID": 63,
+            "quiz": 20,
+            "question_text": "Co to jest smart contract?",
+            "answer_choices": {
+                "a": "Program działający na blockchainie",
+                "b": "Protokół sieciowy",
+                "c": "System operacyjny",
+                "d": "Algorytm szyfrowania"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 64,
+        "fields": {
+            "question_ID": 64,
+            "quiz": 20,
+            "question_text": "Które narzędzie służy do tworzenia smart contractów?",
+            "answer_choices": {
+                "a": "Solidity",
+                "b": "Python",
+                "c": "Java",
+                "d": "C++"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 65,
+        "fields": {
+            "question_ID": 65,
+            "quiz": 11,
+            "question_text": "Który znacznik HTML służy do tworzenia tabel?",
+            "answer_choices": {
+                "a": "<table>",
+                "b": "<div>",
+                "c": "<span>",
+                "d": "<form>"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 66,
+        "fields": {
+            "question_ID": 66,
+            "quiz": 12,
+            "question_text": "Która właściwość CSS służy do ustawienia szerokości elementu?",
+            "answer_choices": {
+                "a": "width",
+                "b": "height",
+                "c": "margin",
+                "d": "padding"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 67,
+        "fields": {
+            "question_ID": 67,
+            "quiz": 13,
+            "question_text": "Jaką komendę Git używamy do sprawdzenia statusu repozytorium?",
+            "answer_choices": {
+                "a": "git status",
+                "b": "git log",
+                "c": "git diff",
+                "d": "git branch"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 68,
+        "fields": {
+            "question_ID": 68,
+            "quiz": 14,
+            "question_text": "Która komenda w Linuxie służy do zmiany uprawnień pliku?",
+            "answer_choices": {
+                "a": "chmod",
+                "b": "chown",
+                "c": "ls",
+                "d": "mv"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 69,
+        "fields": {
+            "question_ID": 69,
+            "quiz": 15,
+            "question_text": "Co oznacza skrót SaaS w chmurze obliczeniowej?",
+            "answer_choices": {
+                "a": "Software as a Service",
+                "b": "System as a Service",
+                "c": "Storage as a Service",
+                "d": "Security as a Service"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 70,
+        "fields": {
+            "question_ID": 70,
+            "quiz": 16,
+            "question_text": "Które narzędzie służy do zarządzania zaporą sieciową?",
+            "answer_choices": {
+                "a": "iptables",
+                "b": "nginx",
+                "c": "apache",
+                "d": "docker"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 71,
+        "fields": {
+            "question_ID": 71,
+            "quiz": 17,
+            "question_text": "Który algorytm jest używany w analizie sentymentu?",
+            "answer_choices": {
+                "a": "Naive Bayes",
+                "b": "Bubble sort",
+                "c": "Dijkstra",
+                "d": "Kruskal"
+            },
+            "correct_answer": "a"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quizquestion",
+        "pk": 72,
+        "fields": {
+            "question_ID": 72,
+            "quiz": 18,
+            "question_text": "Co to jest odchylenie standardowe?",
+            "answer_choices": {
+                "a": "Miara rozproszenia danych wokół średniej",
+                "b": "Średnia wartość danych",
+                "c": "Najczęściej występująca wartość",
+                "d": "Największa wartość w zbiorze"
+            },
+            "correct_answer": "a"
+        }
+    }
+]

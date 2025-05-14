@@ -1,0 +1,122 @@
+[
+    {
+        "model": "LearningPlatformDB.course",
+        "pk": 1,
+        "fields": {
+            "course_ID": 1,
+            "course_name": "Python dla początkujących",
+            "course_description": "Podstawy programowania w Pythonie.",
+            "course_price": "99.99",
+            "course_practical": false,
+            "course_practical_location": null
+        }
+    },
+    {
+        "model": "LearningPlatformDB.course",
+        "pk": 2,
+        "fields": {
+            "course_ID": 2,
+            "course_name": "Zaawansowany Python",
+            "course_description": "Zaawansowane techniki programowania w Pythonie.",
+            "course_price": "149.99",
+            "course_practical": true,
+            "course_practical_location": "Warszawa"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.course",
+        "pk": 3,
+        "fields": {
+            "course_ID": 3,
+            "course_name": "Wprowadzenie do Django",
+            "course_description": "Tworzenie aplikacji webowych z Django.",
+            "course_price": "199.99",
+            "course_practical": false,
+            "course_practical_location": null
+        }
+    },
+    {
+        "model": "LearningPlatformDB.course",
+        "pk": 4,
+        "fields": {
+            "course_ID": 4,
+            "course_name": "Podstawy JavaScript",
+            "course_description": "Nauka podstaw JavaScript.",
+            "course_price": "89.99",
+            "course_practical": false,
+            "course_practical_location": null
+        }
+    },
+    {
+        "model": "LearningPlatformDB.course",
+        "pk": 5,
+        "fields": {
+            "course_ID": 5,
+            "course_name": "React dla początkujących",
+            "course_description": "Tworzenie interfejsów użytkownika z React.",
+            "course_price": "129.99",
+            "course_practical": true,
+            "course_practical_location": "Kraków"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.course",
+        "pk": 6,
+        "fields": {
+            "course_ID": 6,
+            "course_name": "Podstawy SQL",
+            "course_description": "Nauka podstaw języka SQL.",
+            "course_price": "79.99",
+            "course_practical": false,
+            "course_practical_location": null
+        }
+    },
+    {
+        "model": "LearningPlatformDB.course",
+        "pk": 7,
+        "fields": {
+            "course_ID": 7,
+            "course_name": "Zaawansowany SQL",
+            "course_description": "Zaawansowane techniki pracy z bazami danych.",
+            "course_price": "119.99",
+            "course_practical": true,
+            "course_practical_location": "Gdańsk"
+        }
+    },
+    {
+        "model": "LearningPlatformDB.course",
+        "pk": 8,
+        "fields": {
+            "course_ID": 8,
+            "course_name": "Wprowadzenie do Machine Learning",
+            "course_description": "Podstawy uczenia maszynowego.",
+            "course_price": "249.99",
+            "course_practical": false,
+            "course_practical_location": null
+        }
+    },
+    {
+        "model": "LearningPlatformDB.course",
+        "pk": 9,
+        "fields": {
+            "course_ID": 9,
+            "course_name": "Podstawy analizy danych",
+            "course_description": "Analiza danych z Pythonem.",
+            "course_price": "109.99",
+            "course_practical": false,
+            "course_practical_location": null
+        }
+    },
+    {
+        "model": "LearningPlatformDB.course",
+        "pk": 10,
+        "fields": {
+            "course_ID": 10,
+            "course_name": "Wprowadzenie do DevOps",
+            "course_description": "Podstawy DevOps i CI/CD.",
+            "course_price": "299.99",
+            "course_practical": true,
+            "course_practical_location": "Wrocław"
+        }
+    }
+]

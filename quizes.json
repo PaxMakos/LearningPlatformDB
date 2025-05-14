@@ -1,0 +1,221 @@
+[{
+        "model": "LearningPlatformDB.quiz",
+        "pk": 1,
+        "fields": {
+            "quiz_ID": 1,
+            "quiz_name": "Podstawy Pythona",
+            "quiz_description": "Quiz sprawdzający podstawową wiedzę z Pythona.",
+            "quiz_questions": 10,
+            "quiz_pass_mark": 70
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 2,
+        "fields": {
+            "quiz_ID": 2,
+            "quiz_name": "Zaawansowany Python",
+            "quiz_description": "Quiz sprawdzający zaawansowaną wiedzę z Pythona.",
+            "quiz_questions": 15,
+            "quiz_pass_mark": 75
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 3,
+        "fields": {
+            "quiz_ID": 3,
+            "quiz_name": "Podstawy Django",
+            "quiz_description": "Quiz sprawdzający wiedzę z frameworka Django.",
+            "quiz_questions": 12,
+            "quiz_pass_mark": 80
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 4,
+        "fields": {
+            "quiz_ID": 4,
+            "quiz_name": "Podstawy JavaScript",
+            "quiz_description": "Quiz sprawdzający wiedzę z JavaScript.",
+            "quiz_questions": 10,
+            "quiz_pass_mark": 70
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 5,
+        "fields": {
+            "quiz_ID": 5,
+            "quiz_name": "React dla początkujących",
+            "quiz_description": "Quiz sprawdzający wiedzę z React.",
+            "quiz_questions": 15,
+            "quiz_pass_mark": 75
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 6,
+        "fields": {
+            "quiz_ID": 6,
+            "quiz_name": "Podstawy SQL",
+            "quiz_description": "Quiz sprawdzający wiedzę z SQL.",
+            "quiz_questions": 10,
+            "quiz_pass_mark": 70
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 7,
+        "fields": {
+            "quiz_ID": 7,
+            "quiz_name": "Zaawansowany SQL",
+            "quiz_description": "Quiz sprawdzający zaawansowaną wiedzę z SQL.",
+            "quiz_questions": 15,
+            "quiz_pass_mark": 75
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 8,
+        "fields": {
+            "quiz_ID": 8,
+            "quiz_name": "Machine Learning",
+            "quiz_description": "Quiz sprawdzający wiedzę z uczenia maszynowego.",
+            "quiz_questions": 20,
+            "quiz_pass_mark": 80
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 9,
+        "fields": {
+            "quiz_ID": 9,
+            "quiz_name": "Analiza danych",
+            "quiz_description": "Quiz sprawdzający wiedzę z analizy danych.",
+            "quiz_questions": 12,
+            "quiz_pass_mark": 75
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 10,
+        "fields": {
+            "quiz_ID": 10,
+            "quiz_name": "DevOps",
+            "quiz_description": "Quiz sprawdzający wiedzę z DevOps.",
+            "quiz_questions": 15,
+            "quiz_pass_mark": 80
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 11,
+        "fields": {
+            "quiz_ID": 11,
+            "quiz_name": "Podstawy HTML",
+            "quiz_description": "Quiz sprawdzający wiedzę z HTML.",
+            "quiz_questions": 10,
+            "quiz_pass_mark": 70
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 12,
+        "fields": {
+            "quiz_ID": 12,
+            "quiz_name": "Podstawy CSS",
+            "quiz_description": "Quiz sprawdzający wiedzę z CSS.",
+            "quiz_questions": 10,
+            "quiz_pass_mark": 70
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 13,
+        "fields": {
+            "quiz_ID": 13,
+            "quiz_name": "Podstawy Git",
+            "quiz_description": "Quiz sprawdzający wiedzę z systemu kontroli wersji Git.",
+            "quiz_questions": 10,
+            "quiz_pass_mark": 70
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 14,
+        "fields": {
+            "quiz_ID": 14,
+            "quiz_name": "Podstawy Linux",
+            "quiz_description": "Quiz sprawdzający wiedzę z systemu Linux.",
+            "quiz_questions": 12,
+            "quiz_pass_mark": 75
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 15,
+        "fields": {
+            "quiz_ID": 15,
+            "quiz_name": "Chmura obliczeniowa",
+            "quiz_description": "Quiz sprawdzający wiedzę z chmury obliczeniowej.",
+            "quiz_questions": 15,
+            "quiz_pass_mark": 80
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 16,
+        "fields": {
+            "quiz_ID": 16,
+            "quiz_name": "Bezpieczeństwo IT",
+            "quiz_description": "Quiz sprawdzający wiedzę z bezpieczeństwa IT.",
+            "quiz_questions": 20,
+            "quiz_pass_mark": 85
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 17,
+        "fields": {
+            "quiz_ID": 17,
+            "quiz_name": "Sztuczna inteligencja",
+            "quiz_description": "Quiz sprawdzający wiedzę z AI.",
+            "quiz_questions": 15,
+            "quiz_pass_mark": 80
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 18,
+        "fields": {
+            "quiz_ID": 18,
+            "quiz_name": "Analiza statystyczna",
+            "quiz_description": "Quiz sprawdzający wiedzę z analizy statystycznej.",
+            "quiz_questions": 12,
+            "quiz_pass_mark": 75
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 19,
+        "fields": {
+            "quiz_ID": 19,
+            "quiz_name": "Algorytmy i struktury danych",
+            "quiz_description": "Quiz sprawdzający wiedzę z algorytmów i struktur danych.",
+            "quiz_questions": 20,
+            "quiz_pass_mark": 85
+        }
+    },
+    {
+        "model": "LearningPlatformDB.quiz",
+        "pk": 20,
+        "fields": {
+            "quiz_ID": 20,
+            "quiz_name": "Blockchain",
+            "quiz_description": "Quiz sprawdzający wiedzę z technologii blockchain.",
+            "quiz_questions": 15,
+            "quiz_pass_mark": 80
+        }
+    }
+]

@@ -1,0 +1,452 @@
+[
+  {
+        "model": "LearningPlatformDB.module",
+        "pk": 1,
+        "fields": {
+            "module_ID": 1,
+            "module_name": "Wprowadzenie do programowania",
+            "module_description": "Podstawowe pojęcia programowania."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 2,
+        "fields": {
+            "module_ID": 2,
+            "module_name": "Podstawy Python",
+            "module_description": "Nauka podstaw języka Python."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 3,
+        "fields": {
+            "module_ID": 3,
+            "module_name": "Zaawansowany Python",
+            "module_description": "Zaawansowane techniki programowania w Pythonie."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 4,
+        "fields": {
+            "module_ID": 4,
+            "module_name": "Wprowadzenie do Django",
+            "module_description": "Podstawy frameworka Django."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 5,
+        "fields": {
+            "module_ID": 5,
+            "module_name": "Podstawy JavaScript",
+            "module_description": "Nauka podstaw JavaScript."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 6,
+        "fields": {
+            "module_ID": 6,
+            "module_name": "Zaawansowany JavaScript",
+            "module_description": "Zaawansowane techniki w JavaScript."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 7,
+        "fields": {
+            "module_ID": 7,
+            "module_name": "React dla początkujących",
+            "module_description": "Podstawy frameworka React."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 8,
+        "fields": {
+            "module_ID": 8,
+            "module_name": "Podstawy SQL",
+            "module_description": "Nauka podstaw języka SQL."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 9,
+        "fields": {
+            "module_ID": 9,
+            "module_name": "Zaawansowany SQL",
+            "module_description": "Zaawansowane techniki pracy z bazami danych."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 10,
+        "fields": {
+            "module_ID": 10,
+            "module_name": "Wprowadzenie do Machine Learning",
+            "module_description": "Podstawy uczenia maszynowego."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 11,
+        "fields": {
+            "module_ID": 11,
+            "module_name": "Podstawy analizy danych",
+            "module_description": "Analiza danych z Pythonem."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 12,
+        "fields": {
+            "module_ID": 12,
+            "module_name": "Wprowadzenie do DevOps",
+            "module_description": "Podstawy DevOps i CI/CD."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 13,
+        "fields": {
+            "module_ID": 13,
+            "module_name": "Podstawy HTML",
+            "module_description": "Tworzenie stron internetowych z HTML."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 14,
+        "fields": {
+            "module_ID": 14,
+            "module_name": "Podstawy CSS",
+            "module_description": "Stylowanie stron internetowych z CSS."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 15,
+        "fields": {
+            "module_ID": 15,
+            "module_name": "Wprowadzenie do Git",
+            "module_description": "Podstawy systemu kontroli wersji Git."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 16,
+        "fields": {
+            "module_ID": 16,
+            "module_name": "Podstawy Linux",
+            "module_description": "Podstawowe komendy systemu Linux."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 17,
+        "fields": {
+            "module_ID": 17,
+            "module_name": "Wprowadzenie do chmury",
+            "module_description": "Podstawy pracy z chmurą obliczeniową."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 18,
+        "fields": {
+            "module_ID": 18,
+            "module_name": "Podstawy bezpieczeństwa IT",
+            "module_description": "Podstawowe zasady bezpieczeństwa w IT."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 19,
+        "fields": {
+            "module_ID": 19,
+            "module_name": "Wprowadzenie do AI",
+            "module_description": "Podstawy sztucznej inteligencji."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 20,
+        "fields": {
+            "module_ID": 20,
+            "module_name": "Podstawy analizy statystycznej",
+            "module_description": "Analiza danych z wykorzystaniem statystyki."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 21,
+        "fields": {
+            "module_ID": 21,
+            "module_name": "Podstawy algorytmów",
+            "module_description": "Wprowadzenie do algorytmów i struktur danych."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 22,
+        "fields": {
+            "module_ID": 22,
+            "module_name": "Zaawansowane algorytmy",
+            "module_description": "Zaawansowane techniki algorytmiczne."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 23,
+        "fields": {
+            "module_ID": 23,
+            "module_name": "Wprowadzenie do sieci komputerowych",
+            "module_description": "Podstawy działania sieci komputerowych."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 24,
+        "fields": {
+            "module_ID": 24,
+            "module_name": "Podstawy kryptografii",
+            "module_description": "Wprowadzenie do kryptografii i jej zastosowań."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 25,
+        "fields": {
+            "module_ID": 25,
+            "module_name": "Wprowadzenie do Big Data",
+            "module_description": "Podstawy analizy dużych zbiorów danych."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 26,
+        "fields": {
+            "module_ID": 26,
+            "module_name": "Podstawy analizy obrazu",
+            "module_description": "Wprowadzenie do przetwarzania obrazu."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 27,
+        "fields": {
+            "module_ID": 27,
+            "module_name": "Wprowadzenie do robotyki",
+            "module_description": "Podstawy robotyki i automatyki."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 28,
+        "fields": {
+            "module_ID": 28,
+            "module_name": "Podstawy IoT",
+            "module_description": "Wprowadzenie do Internetu Rzeczy."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 29,
+        "fields": {
+            "module_ID": 29,
+            "module_name": "Wprowadzenie do blockchain",
+            "module_description": "Podstawy technologii blockchain."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 30,
+        "fields": {
+            "module_ID": 30,
+            "module_name": "Podstawy analizy tekstu",
+            "module_description": "Wprowadzenie do przetwarzania języka naturalnego."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 31,
+        "fields": {
+            "module_ID": 31,
+            "module_name": "Podstawy testowania oprogramowania",
+            "module_description": "Wprowadzenie do testowania aplikacji."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 32,
+        "fields": {
+            "module_ID": 32,
+            "module_name": "Zaawansowane testowanie oprogramowania",
+            "module_description": "Zaawansowane techniki testowania."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 33,
+        "fields": {
+            "module_ID": 33,
+            "module_name": "Wprowadzenie do systemów operacyjnych",
+            "module_description": "Podstawy działania systemów operacyjnych."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 34,
+        "fields": {
+            "module_ID": 34,
+            "module_name": "Podstawy wirtualizacji",
+            "module_description": "Wprowadzenie do technologii wirtualizacji."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 35,
+        "fields": {
+            "module_ID": 35,
+            "module_name": "Wprowadzenie do Docker",
+            "module_description": "Podstawy konteneryzacji z Docker."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 36,
+        "fields": {
+            "module_ID": 36,
+            "module_name": "Podstawy Kubernetes",
+            "module_description": "Wprowadzenie do orkiestracji kontenerów."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 37,
+        "fields": {
+            "module_ID": 37,
+            "module_name": "Wprowadzenie do CI/CD",
+            "module_description": "Podstawy ciągłej integracji i dostarczania."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 38,
+        "fields": {
+            "module_ID": 38,
+            "module_name": "Podstawy automatyzacji testów",
+            "module_description": "Automatyzacja testów z wykorzystaniem narzędzi."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 39,
+        "fields": {
+            "module_ID": 39,
+            "module_name": "Wprowadzenie do analizy logów",
+            "module_description": "Podstawy analizy logów systemowych."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 40,
+        "fields": {
+            "module_ID": 40,
+            "module_name": "Podstawy monitorowania systemów",
+            "module_description": "Wprowadzenie do monitorowania aplikacji i systemów."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 41,
+        "fields": {
+            "module_ID": 41,
+            "module_name": "Wprowadzenie do analizy ryzyka",
+            "module_description": "Podstawy analizy ryzyka w IT."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 42,
+        "fields": {
+            "module_ID": 42,
+            "module_name": "Podstawy zarządzania projektami",
+            "module_description": "Wprowadzenie do zarządzania projektami IT."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 43,
+        "fields": {
+            "module_ID": 43,
+            "module_name": "Wprowadzenie do SCRUM",
+            "module_description": "Podstawy metodyki SCRUM."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 44,
+        "fields": {
+            "module_ID": 44,
+            "module_name": "Podstawy analizy wymagań",
+            "module_description": "Wprowadzenie do analizy wymagań projektowych."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 45,
+        "fields": {
+            "module_ID": 45,
+            "module_name": "Wprowadzenie do UX/UI",
+            "module_description": "Podstawy projektowania doświadczeń użytkownika."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 46,
+        "fields": {
+            "module_ID": 46,
+            "module_name": "Podstawy zarządzania zespołem",
+            "module_description": "Wprowadzenie do zarządzania zespołem IT."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 47,
+        "fields": {
+            "module_ID": 47,
+            "module_name": "Wprowadzenie do analizy biznesowej",
+            "module_description": "Podstawy analizy biznesowej w IT."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 48,
+        "fields": {
+            "module_ID": 48,
+            "module_name": "Podstawy zarządzania danymi",
+            "module_description": "Wprowadzenie do zarządzania danymi w organizacji."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 49,
+        "fields": {
+            "module_ID": 49,
+            "module_name": "Wprowadzenie do ETL",
+            "module_description": "Podstawy procesów ETL (Extract, Transform, Load)."
+        }
+    },
+    {
+        "model": "LearningPlatformDB.module",
+        "pk": 50,
+        "fields": {
+            "module_ID": 50,
+            "module_name": "Podstawy Data Science",
+            "module_description": "Wprowadzenie do analizy danych i Data Science."
+        }
+    }
+]
