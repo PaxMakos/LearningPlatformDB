@@ -1,3 +1,6 @@
+import decimal
+import json
+
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
@@ -10,9 +13,13 @@ from LearningPlatformDB.models import Course, CourseModule, CourseQuiz
 def createCourse(request):
     try:
         name = request.POST.get('name')
+        print(name)
         description = request.POST.get('description')
-        price = request.POST.get('price')
+        print(description)
+        price = float(request.POST.get('price'))
+        print(price)
         practical = True if request.POST.get('practical') == 'true' else False
+        print(practical)
         practical_location = ""
         if practical:
             practical_location = request.POST.get('practical_location')
@@ -59,9 +66,8 @@ def getAllCourses(request):
 
 @require_http_methods(["GET"])
 @csrf_exempt
-def getCourse(request):
+def getCourse(request, course_id):
     try:
-        course_id = request.GET.get('course_ID')
         course = Course.objects.get(course_ID=course_id)
         course_data = {
             "course_ID": course.course_ID,
@@ -80,16 +86,17 @@ def getCourse(request):
 
 @require_http_methods(["PUT"])
 @csrf_exempt
-def updateCourse(request):
+def updateCourse(request, course_id):
     try:
-        course_id = request.POST.get('course_ID')
         course = Course.objects.get(course_ID=course_id)
 
-        name = request.POST.get('name', course.course_name)
-        description = request.POST.get('description', course.course_description)
-        price = request.POST.get('price', course.course_price)
-        practical = True if request.POST.get('practical') == 'true' else course.course_practical
-        practical_location = request.POST.get('practical_location', course.course_practical_location)
+        data = json.loads(request.body)
+
+        name = data.get('name')
+        description = data.get('description')
+        price = data.get('price')
+        practical = data.get('practical')
+        practical_location = data.get('practical_location')
 
         if name:
             course.course_name = name
@@ -119,9 +126,8 @@ def updateCourse(request):
 
 @require_http_methods(["DELETE"])
 @csrf_exempt
-def deleteCourse(request):
+def deleteCourse(request, course_id):
     try:
-        course_id = request.POST.get('course_ID')
         course = Course.objects.get(course_ID=course_id)
         course.delete()
         return JsonResponse({"message": "Course deleted successfully"}, status=200)
@@ -133,9 +139,9 @@ def deleteCourse(request):
 
 @require_http_methods(["GET"])
 @csrf_exempt
-def getCourseModules(request):
+def getCourseModules(request, course_id):
     try:
-        course = Course.objects.get(course_ID=request.GET.get('course_ID'))
+        course = Course.objects.get(course_ID=course_id)
         courseModules = CourseModule.objects.filter(course=course)
 
         module_list = [
@@ -156,9 +162,9 @@ def getCourseModules(request):
 
 @require_http_methods(["GET"])
 @csrf_exempt
-def getCourseQuizzes(request):
+def getCourseQuizzes(request, course_id):
     try:
-        course = Course.objects.get(course_ID=request.GET.get('course_ID'))
+        course = Course.objects.get(course_ID=course_id)
         courseQuizzes = CourseQuiz.objects.filter(course=course)
 
         quiz_list = [
