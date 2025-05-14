@@ -1,3 +1,5 @@
+import json
+
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
@@ -48,9 +50,8 @@ def getAllModules(request):
 
 @require_http_methods(["GET"])
 @csrf_exempt
-def getModule(request):
+def getModule(request, module_id):
     try:
-        module_id = request.GET.get('module_ID')
         module = Module.objects.get(module_ID=module_id)
         module_data = {
             "module_ID": module.module_ID,
@@ -66,13 +67,14 @@ def getModule(request):
 
 @require_http_methods(["PUT"])
 @csrf_exempt
-def updateModule(request):
+def updateModule(request, module_id):
     try:
-        module_id = request.POST.get('module_ID')
-        name = request.POST.get('name')
-        description = request.POST.get('description')
-
         module = Module.objects.get(module_ID=module_id)
+
+        data = json.loads(request.body)
+
+        name = data.get('name')
+        description = data.get('description')
 
         if name:
             module.module_name = name
@@ -96,9 +98,8 @@ def updateModule(request):
 
 @require_http_methods(["DELETE"])
 @csrf_exempt
-def deleteModule(request):
+def deleteModule(request, module_id):
     try:
-        module_id = request.POST.get('module_ID')
         module = Module.objects.get(module_ID=module_id)
         module.delete()
         return JsonResponse({"message": "Module deleted successfully"}, status=200)
@@ -110,9 +111,9 @@ def deleteModule(request):
 
 @require_http_methods(["GET"])
 @csrf_exempt
-def getModuleLessons(request):
+def getModuleLessons(request, module_id):
     try:
-        module = request.GET.get('module_ID')
+        module = Module.objects.get(module_ID=module_id)
         moduleLessons = ModuleLesson.objects.filter(module=module)
 
         moduleLesson_list = [
