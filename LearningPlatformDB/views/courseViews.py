@@ -13,13 +13,9 @@ from LearningPlatformDB.models import Course, CourseModule, CourseQuiz
 def createCourse(request):
     try:
         name = request.POST.get('name')
-        print(name)
         description = request.POST.get('description')
-        print(description)
         price = float(request.POST.get('price'))
-        print(price)
         practical = True if request.POST.get('practical') == 'true' else False
-        print(practical)
         practical_location = ""
         if practical:
             practical_location = request.POST.get('practical_location')
