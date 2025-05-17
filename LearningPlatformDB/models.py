@@ -36,7 +36,8 @@ class Module(models.Model):
         return self.module_name
 
 def lessonUploadTo(instance, filename):
-    return f"lessons/{instance.lesson_ID}/{filename}"
+    filename = f"{instance.lesson_ID}_content"
+    return f"lessons/{filename}"
 
 class Lesson(models.Model):
     lesson_ID = models.IntegerField(unique=True, primary_key=True)

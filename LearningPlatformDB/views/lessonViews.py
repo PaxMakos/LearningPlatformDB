@@ -1,3 +1,6 @@
+import json
+import os
+
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
@@ -51,9 +54,8 @@ def getAllLessons(request):
 
 @require_http_methods(["GET"])
 @csrf_exempt
-def getLesson(request):
+def getLesson(request, lesson_id):
     try:
-        lesson_id = request.GET.get('lesson_ID')
         lesson = Lesson.objects.get(lesson_ID=lesson_id)
         lesson_data = {
             "lesson_ID": lesson.lesson_ID,
@@ -67,11 +69,10 @@ def getLesson(request):
         return JsonResponse({"error": str(e)}, status=400)
 
 
-@require_http_methods(["PUT"])
+@require_http_methods(["POST"])
 @csrf_exempt
-def updateLesson(request):
+def updateLesson(request, lesson_id):
     try:
-        lesson_id = request.POST.get('lesson_ID')
         name = request.POST.get('name')
         content = request.FILES.get('content')
 
@@ -80,6 +81,8 @@ def updateLesson(request):
         if name:
             lesson.lesson_name = name
         if content:
+            os.remove(path=lesson.lesson_content.path)
+
             lesson.lesson_content = content
 
         lesson.save()
