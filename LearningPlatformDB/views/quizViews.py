@@ -1,8 +1,10 @@
+import json
+
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
 
-from LearningPlatformDB.models import Quiz
+from LearningPlatformDB.models import Quiz, QuizQuestion
 
 
 @require_http_methods(["POST"])
@@ -12,6 +14,7 @@ def createQuiz(request):
         name = request.POST.get('name')
         description = request.POST.get('description')
         questions = int(request.POST.get('questions', 0))
+        pass_mark = int(request.POST.get('pass_mark', 50))
 
         if not name or not description:
             return JsonResponse({"error": "Missing fields"}, status=400)
@@ -19,7 +22,8 @@ def createQuiz(request):
         Quiz.objects.create(
             quiz_name=name,
             quiz_description=description,
-            quiz_questions=questions
+            quiz_questions=questions,
+            quiz_pass_mark=pass_mark
         )
 
         return JsonResponse({"message": "Quiz created successfully"}, status=201)
@@ -44,10 +48,11 @@ def getAllQuizzes(request):
                 "quiz_name": quiz.quiz_name,
                 "quiz_description": quiz.quiz_description,
                 "quiz_questions": quiz.quiz_questions,
-                "quiz_pass_mark": quiz
+                "quiz_pass_mark": quiz.quiz_pass_mark
             }
             for quiz in quizzes
         ]
+
         return JsonResponse(quiz_list, safe=False, status=200)
     except Exception as e:
         return JsonResponse({"error": str(e)}, status=400)
@@ -55,9 +60,8 @@ def getAllQuizzes(request):
 
 @require_http_methods(["GET"])
 @csrf_exempt
-def getQuiz(request):
+def getQuiz(request, quiz_id):
     try:
-        quiz_id = request.GET.get('quiz_ID')
         quiz = Quiz.objects.get(quiz_ID=quiz_id)
         quiz_data = {
             "quiz_ID": quiz.quiz_ID,
@@ -75,13 +79,13 @@ def getQuiz(request):
 
 @require_http_methods(["PUT"])
 @csrf_exempt
-def updateQuiz(request):
+def updateQuiz(request, quiz_id):
     try:
-        quiz_id = request.POST.get('quiz_ID')
-        name = request.POST.get('name')
-        description = request.POST.get('description')
-        questions = int(request.POST.get('questions', 0))
-        pass_mark = int(request.POST.get('pass_mark', 0))
+        data = json.loads(request.body)
+        name = data.get('name')
+        description = data.get('description')
+        questions = data.get('questions')
+        pass_mark = data.get('pass_mark')
 
         quiz = Quiz.objects.get(quiz_ID=quiz_id)
 
@@ -125,16 +129,15 @@ def deleteQuiz(request):
 
 @require_http_methods(["GET"])
 @csrf_exempt
-def getQuizQuestions(request):
+def getQuizQuestions(request, quiz_id):
     try:
-        quiz_id = request.GET.get('quiz_ID')
         quiz = Quiz.objects.get(quiz_ID=quiz_id)
-        questions = quiz.quiz_questions.all()
+        questions = QuizQuestion.objects.filter(quiz=quiz)
         question_list = [
             {
                 "question_ID": question.question_ID,
                 "question_text": question.question_text,
-                "options": question.options,
+                "answer_choices": question.answer_choices,
                 "correct_answer": question.correct_answer
             }
             for question in questions
