@@ -1,3 +1,5 @@
+import json
+
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
@@ -11,13 +13,13 @@ def createQuestion(request):
     try:
         quiz_ID = request.POST.get('quiz_ID')
         question_text = request.POST.get('question_text')
-        answer_options = request.POST.geT('answer_options')
+        answer_options = json.loads(request.POST.get('answer_options'))
         correct_answer = request.POST.get('correct_answer')
 
         if not quiz_ID or not question_text or not answer_options or not correct_answer:
             return JsonResponse({"error": "Missing fields"}, status=400)
 
-        QuizQuestion.create(
+        QuizQuestion.objects.create(
             quiz = Quiz.objects.get(quiz_ID=quiz_ID),
             question_text = question_text,
             answer_choices = answer_options,
@@ -57,9 +59,8 @@ def getAllQuestions(request):
 
 @require_http_methods(["GET"])
 @csrf_exempt
-def getQuestion(request):
+def getQuestion(request, question_id):
     try:
-        question_id = request.GET.get('question_ID')
         question = QuizQuestion.objects.get(question_ID=question_id)
         question_data = {
             "question_ID": question.question_ID,
@@ -77,13 +78,14 @@ def getQuestion(request):
 
 @require_http_methods(["PUT"])
 @csrf_exempt
-def updateQuestion(request):
+def updateQuestion(request, question_id):
     try:
-        question_id = request.POST.get('question_ID')
-        quiz_ID = request.POST.get('quiz_ID')
-        question_text = request.POST.get('question_text')
-        answer_options = request.POST.get('answer_options')
-        correct_answer = request.POST.get('correct_answer')
+        data = json.loads(request.body)
+
+        quiz_ID = data.get('quiz_ID')
+        question_text = data.get('question_text')
+        answer_options = data.get('answer_options')
+        correct_answer = data.get('correct_answer')
 
         question = QuizQuestion.objects.get(question_ID=question_id)
 
@@ -111,9 +113,8 @@ def updateQuestion(request):
 
 @require_http_methods(["DELETE"])
 @csrf_exempt
-def deleteQuestion(request):
+def deleteQuestion(request, question_id):
     try:
-        question_id = request.POST.get('question_ID')
         question = QuizQuestion.objects.get(question_ID=question_id)
         question.delete()
         return JsonResponse({"message": "Question deleted successfully"}, status=200)

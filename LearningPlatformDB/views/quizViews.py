@@ -115,9 +115,8 @@ def updateQuiz(request, quiz_id):
 
 @require_http_methods(["DELETE"])
 @csrf_exempt
-def deleteQuiz(request):
+def deleteQuiz(request, quiz_id):
     try:
-        quiz_id = request.POST.get('quiz_ID')
         quiz = Quiz.objects.get(quiz_ID=quiz_id)
         quiz.delete()
         return JsonResponse({"message": "Quiz deleted successfully"}, status=200)
