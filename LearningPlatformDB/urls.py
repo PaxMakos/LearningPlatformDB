@@ -15,6 +15,7 @@ urlpatterns = [
     path('course/delete/<int:course_id>/', courseViews.deleteCourse, name='deleteCourse'),
     path('course/<int:course_id>/modules/', courseViews.getCourseModules, name='getCourseModules'),
     path('course/<int:course_id>/quizzes/', courseViews.getCourseQuizzes, name='getCourseQuizzes'),
+    path('course/<int:course_id>/elements/', courseViews.getCourseElements, name='getCourseElements'),
 
     path('modules/', moduleViews.getAllModules, name='getModules'),
     path('module/<int:module_id>/', moduleViews.getModule, name='getModule'),

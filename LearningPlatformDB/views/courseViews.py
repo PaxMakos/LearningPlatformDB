@@ -177,3 +177,36 @@ def getCourseQuizzes(request, course_id):
         return JsonResponse({"error": "Course not found"}, status=404)
     except Exception as e:
         return JsonResponse({"error": str(e)}, status=400)
+
+
+@require_http_methods(["GET"])
+@csrf_exempt
+def getCourseElements(request, course_id):
+    try:
+        course = Course.objects.get(course_ID=course_id)
+        courseModules = CourseModule.objects.filter(course=course)
+        courseQuizzes = CourseQuiz.objects.filter(course=course)
+
+        elements = []
+
+        for courseModule in courseModules:
+            elements.append({
+                "id": courseModule.module.module_ID,
+                "name": courseModule.module.module_name,
+                "quiz": False,
+                "order_number": courseModule.order_number
+            })
+
+        for courseQuiz in courseQuizzes:
+            elements.append({
+                "id": courseQuiz.quiz.quiz_ID,
+                "name": courseQuiz.quiz.quiz_name,
+                "quiz": True,
+                "order_number": courseQuiz.order_number
+            })
+
+        return JsonResponse(elements, safe=False, status=200)
+    except Course.DoesNotExist:
+        return JsonResponse({"error": "Course not found"}, status=404)
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
