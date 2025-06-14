@@ -54,12 +54,12 @@ urlpatterns = [
     path('userProfile/updateProgress/<int:user_profile_id>/<int:course_id>/', userProfileViews.updateUserInCourse, name='updateUserProgress'),
 
     path('assignments/moduleToCourse/', assignmentViews.assignModuleToCourse, name='assignModuleToCourse'),
-    path('assignments/moduleToCourse/delete/<int:assignment_id>/', assignmentViews.deleteModuleFromCourse, name='deleteAssignment'),
-    path('assignments/moduleToCourse/update/<int:assignment_id>/', assignmentViews.updateModuleToCourse, name='updateAssignment'),
+    path('assignments/moduleToCourse/delete/<int:course_id>/<int:module_id>/', assignmentViews.deleteModuleFromCourse, name='deleteAssignment'),
+    path('assignments/moduleToCourse/update/<int:course_id>/<int:module_id>/', assignmentViews.updateModuleToCourse, name='updateAssignment'),
     path('assignments/lessonToModule/', assignmentViews.assignLessonToModule, name='assignLessonToModule'),
-    path('assignments/lessonToModule/delete/<int:assignment_id>/', assignmentViews.deleteLessonFromModule, name='deleteLessonAssignment'),
-    path('assignments/lessonToModule/update/<int:assignment_id>/', assignmentViews.updateLessonToModule, name='updateLessonAssignment'),
+    path('assignments/lessonToModule/delete/<int:module_id>/<int:lesson_id>/', assignmentViews.deleteLessonFromModule, name='deleteLessonAssignment'),
+    path('assignments/lessonToModule/update/<int:module_id>/<int:lesson_id>/', assignmentViews.updateLessonToModule, name='updateLessonAssignment'),
     path('assignments/quizToCourse/', assignmentViews.assignQuizToCourse, name='assignQuizToCourse'),
-    path('assignments/quizToCourse/delete/<int:assignment_id>/', assignmentViews.deleteQuizFromCourse, name='deleteQuizAssignment'),
-    path('assignments/quizToCourse/update/<int:assignment_id>/', assignmentViews.updateQuizToCourse, name='updateQuizAssignment')
+    path('assignments/quizToCourse/delete/<int:course_id>/<int:quiz_id>/', assignmentViews.deleteQuizFromCourse, name='deleteQuizAssignment'),
+    path('assignments/quizToCourse/update/<int:course_id>/<int:quiz_id>/', assignmentViews.updateQuizToCourse, name='updateQuizAssignment')
 ]
