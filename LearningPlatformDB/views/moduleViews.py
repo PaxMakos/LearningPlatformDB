@@ -14,6 +14,9 @@ def createModule(request):
         name = request.POST.get('name')
         description = request.POST.get('description')
 
+        if not name or not description:
+            return JsonResponse({"error": "Missing fields"}, status=400)
+
         Module.objects.create(
             module_name=name,
             module_description=description
@@ -125,6 +128,8 @@ def getModuleLessons(request, module_id):
             for lesson in moduleLessons
         ]
         return JsonResponse(moduleLesson_list, safe=False, status=200)
+    except Module.DoesNotExist:
+        return JsonResponse({"error": "Module not found"}, status=404)
     except ModuleLesson.DoesNotExist:
         return JsonResponse({"error": "ModuleLesson not found"}, status=404)
     except Exception as e:

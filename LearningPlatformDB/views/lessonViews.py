@@ -102,9 +102,8 @@ def updateLesson(request, lesson_id):
 
 @require_http_methods(["DELETE"])
 @csrf_exempt
-def deleteLesson(request):
+def deleteLesson(request, lesson_id):
     try:
-        lesson_id = request.POST.get('lesson_ID')
         lesson = Lesson.objects.get(lesson_ID=lesson_id)
         lesson.delete()
         return JsonResponse({"message": "Lesson deleted successfully"}, status=200)
