@@ -20,6 +20,9 @@ def createCourse(request):
         if practical:
             practical_location = request.POST.get('practical_location')
 
+        if not name or not description or price < 0:
+            raise KeyError("Invalid input data")
+
         Course.objects.create(
             course_name=name,
             course_description=description,

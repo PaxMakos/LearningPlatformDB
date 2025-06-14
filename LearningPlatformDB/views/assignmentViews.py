@@ -1,3 +1,5 @@
+import json
+
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
@@ -36,13 +38,12 @@ def assignModuleToCourse(request):
 
 @require_http_methods(["PUT"])
 @csrf_exempt
-def updateModuleToCourse(request):
+def updateModuleToCourse(request, module_id, course_id):
     try:
-        course_id = request.POST.get('course_ID')
-        module_id = request.POST.get('module_ID')
-        order = request.POST.get('order')
+        data = json.loads(request.body)
+        order = data.get('order')
 
-        if not course_id or not module_id or not order:
+        if not order:
             return JsonResponse({"error": "Missing fields"}, status=400)
 
         course_module = CourseModule.objects.get(course__course_ID=course_id, module__module_ID=module_id)
@@ -63,14 +64,8 @@ def updateModuleToCourse(request):
 
 @require_http_methods(["DELETE"])
 @csrf_exempt
-def deleteModuleFromCourse(request):
+def deleteModuleFromCourse(request, course_id, module_id):
     try:
-        course_id = request.POST.get('course_ID')
-        module_id = request.POST.get('module_ID')
-
-        if not course_id or not module_id:
-            return JsonResponse({"error": "Missing fields"}, status=400)
-
         course_module = CourseModule.objects.get(course__course_ID=course_id, module__module_ID=module_id)
         course_module.delete()
 
@@ -116,13 +111,12 @@ def assignLessonToModule(request):
 
 @require_http_methods(["PUT"])
 @csrf_exempt
-def updateLessonToModule(request):
+def updateLessonToModule(request, module_id, lesson_id):
     try:
-        module_id = request.POST.get('module_ID')
-        lesson_id = request.POST.get('lesson_ID')
-        order = request.POST.get('order')
+        data = json.loads(request.body)
+        order = data.get('order')
 
-        if not module_id or not lesson_id or not order:
+        if not order:
             return JsonResponse({"error": "Missing fields"}, status=400)
 
         course_module = ModuleLesson.objects.get(module__module_ID=module_id, lesson__lesson_ID=lesson_id)
@@ -142,14 +136,8 @@ def updateLessonToModule(request):
 
 @require_http_methods(["DELETE"])
 @csrf_exempt
-def deleteLessonFromModule(request):
+def deleteLessonFromModule(request, module_id, lesson_id):
     try:
-        module_id = request.POST.get('module_ID')
-        lesson_id = request.POST.get('lesson_ID')
-
-        if not module_id or not lesson_id:
-            return JsonResponse({"error": "Missing fields"}, status=400)
-
         course_module = ModuleLesson.objects.get(module__module_ID=module_id, lesson__lesson_ID=lesson_id)
         course_module.delete()
 
@@ -194,13 +182,12 @@ def assignQuizToCourse(request):
 
 @require_http_methods(["PUT"])
 @csrf_exempt
-def updateQuizToCourse(request):
+def updateQuizToCourse(request, course_id, quiz_id):
     try:
-        course_id = request.POST.get('course_ID')
-        quiz_id = request.POST.get('quiz_ID')
-        order = request.POST.get('order')
+        data = json.loads(request.body)
+        order = data.get('order')
 
-        if not course_id or not quiz_id or not order:
+        if not order:
             return JsonResponse({"error": "Missing fields"}, status=400)
 
         course_quiz = CourseQuiz.objects.get(course__course_ID=course_id, quiz__quiz_ID=quiz_id)
@@ -219,14 +206,8 @@ def updateQuizToCourse(request):
 
 @require_http_methods(["DELETE"])
 @csrf_exempt
-def deleteQuizFromCourse(request):
+def deleteQuizFromCourse(request, course_id, quiz_id):
     try:
-        course_id = request.POST.get('course_ID')
-        quiz_id = request.POST.get('quiz_ID')
-
-        if not course_id or not quiz_id:
-            return JsonResponse({"error": "Missing fields"}, status=400)
-
         course_quiz = CourseQuiz.objects.get(course__course_ID=course_id, quiz__quiz_ID=quiz_id)
         course_quiz.delete()
 

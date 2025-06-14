@@ -13,7 +13,13 @@ def createQuestion(request):
     try:
         quiz_ID = request.POST.get('quiz_ID')
         question_text = request.POST.get('question_text')
-        answer_options = json.loads(request.POST.get('answer_options'))
+        anwser_options_json = request.POST.get('answer_options')
+
+        if anwser_options_json:
+            answer_options = json.loads(anwser_options_json)
+        else:
+            answer_options = []
+
         correct_answer = request.POST.get('correct_answer')
 
         if not quiz_ID or not question_text or not answer_options or not correct_answer:
@@ -101,6 +107,8 @@ def updateQuestion(request, question_id):
         question.save()
 
         return JsonResponse({"message": "Question updated successfully"}, status=200)
+    except QuizQuestion.DoesNotExist:
+        return JsonResponse({"error": "Question not found"}, status=404)
     except KeyError as e:
         return JsonResponse({"error": f"Missing field: {str(e)}"}, status=400)
     except ValueError as e:
