@@ -19,12 +19,12 @@ def createUserProfile(request):
         if not username:
             return JsonResponse({"error": "Missing fields"}, status=400)
 
-        UserProfile.create(
+        UserProfile(
             user = User.objects.get(username = username),
             profile_picture = profile_picture,
             user_name = user_name,
             user_surname = user_surname
-        )
+        ).save()
 
         return JsonResponse({"message": "User profile created successfully"}, status=201)
     except KeyError as e:
@@ -124,23 +124,24 @@ def deleteUserProfile(request):
 @csrf_exempt
 def enrollUserInCourse(request):
     try:
-        userProfile_id = request.POST.get('userProfile_ID')
+        username = request.POST.get('username')
         course_id = request.POST.get('course_ID')
 
-        if not userProfile_id or not course_id:
+        if not username or not course_id:
             return JsonResponse({"error": "Missing fields"}, status=400)
 
         enrollment_date = date.today()
-        user = UserProfile.objects.get(userProfile_ID=userProfile_id)
+        user = User.objects.get(username=username)
+        userProfile = UserProfile.objects.get(user=user)
         course = Course.objects.get(course_ID=course_id)
 
-        Enrollment.create(
-            user=user,
+        Enrollment(
+            user=userProfile,
             course=course,
             enrollment_date=enrollment_date,
             user_progress=0,
             user_progress_details="{}"
-        )
+        ).save()
 
         return JsonResponse({"message": "User enrolled in course successfully"}, status=201)
     except KeyError as e:
@@ -201,10 +202,11 @@ def deleteUserFromCourse(request):
 
 @require_http_methods(["GET"])
 @csrf_exempt
-def getUserCourses(request):
+def getUserCourses(request, username):
     try:
-        userProfile_id = request.GET.get('userProfile_ID')
-        enrollments = Enrollment.objects.filter(user__userProfile_ID=userProfile_id)
+        user = User.objects.get(username=username)
+        userProfile = UserProfile.objects.get(user=user)
+        enrollments = Enrollment.objects.filter(user=userProfile)
         courses = [
             {
                 "course_ID": enrollment.course.course_ID,
@@ -218,3 +220,24 @@ def getUserCourses(request):
         return JsonResponse(courses, safe=False, status=200)
     except Exception as e:
         return JsonResponse({"error": str(e)}, status=400)
+
+@require_http_methods(["GET"])
+@csrf_exempt
+def checkUserIsEnrolled(request, username, course_id):
+    try:
+        user = User.objects.get(username=username)
+        userProfile = UserProfile.objects.get(user=user)
+        enrollments = Enrollment.objects.filter(user=userProfile)
+        course_ids = [enrollment.course.course_ID for enrollment in enrollments]
+        if course_id in course_ids:
+            return JsonResponse({
+                "enrolled": True
+            })
+        else:
+            return JsonResponse({
+                "enrolled": False
+            })
+    except Exception as e:
+        return JsonResponse({
+            "error": e
+        })

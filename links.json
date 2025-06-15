@@ -357,5 +357,113 @@
             "module": 30,
             "order_number": 2
         }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 1,
+        "fields": {
+            "module": 1,
+            "lesson": 1,
+            "order_number": 1
+        }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 2,
+        "fields": {
+            "module": 1,
+            "lesson": 2,
+            "order_number": 2
+        }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 3,
+        "fields": {
+            "module": 1,
+            "lesson": 3,
+            "order_number": 3
+        }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 4,
+        "fields": {
+            "module": 2,
+            "lesson": 4,
+            "order_number": 1
+        }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 5,
+        "fields": {
+            "module": 2,
+            "lesson": 5,
+            "order_number": 2
+        }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 6,
+        "fields": {
+            "module": 2,
+            "lesson": 6,
+            "order_number": 3
+        }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 7,
+        "fields": {
+            "module": 21,
+            "lesson": 7,
+            "order_number": 1
+        }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 8,
+        "fields": {
+            "module": 21,
+            "lesson": 8,
+            "order_number": 2
+        }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 9,
+        "fields": {
+            "module": 21,
+            "lesson": 9,
+            "order_number": 3
+        }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 10,
+        "fields": {
+            "module": 22,
+            "lesson": 10,
+            "order_number": 1
+        }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 11,
+        "fields": {
+            "module": 22,
+            "lesson": 11,
+            "order_number": 2
+        }
+    },
+    {
+        "model": "LearningPlatformDB.modulelesson",
+        "pk": 12,
+        "fields": {
+            "module": 22,
+            "lesson": 12,
+            "order_number": 3
+        }
     }
 ]

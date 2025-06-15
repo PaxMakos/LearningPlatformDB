@@ -1,5 +1,6 @@
 from django.urls import path
-from .views import authViews, courseViews, moduleViews, lessonViews, quizViews, questionViews, userProfileViews, assignmentViews
+from .views import authViews, courseViews, moduleViews, lessonViews, quizViews, questionViews, userProfileViews, \
+    assignmentViews, userViews
 
 urlpatterns = [
     path('login/', authViews.loginToApp, name='login'),
@@ -47,10 +48,13 @@ urlpatterns = [
     path('userProfile/create/', userProfileViews.createUserProfile, name='createUserProfile'),
     path('userProfile/update/<int:user_profile_id>/', userProfileViews.updateUserProfile, name='updateUserProfile'),
     path('userProfile/delete/<int:user_profile_id>/', userProfileViews.deleteUserProfile, name='deleteUserProfile'),
-    path('userProfile/<int:user_profile_id>/courses/', userProfileViews.getUserCourses, name='getUserProfileCourses'),
+    path('userProfile/<str:username>/courses/', userProfileViews.getUserCourses, name='getUserProfileCourses'),
     path('userProfile/enroll/', userProfileViews.enrollUserInCourse, name='enrollInCourse'),
     path('userProfile/unenroll/<int:user_profile_id>/<int:course_id>/', userProfileViews.deleteUserFromCourse, name='unenrollFromCourse'),
     path('userProfile/updateProgress/<int:user_profile_id>/<int:course_id>/', userProfileViews.updateUserInCourse, name='updateUserProgress'),
+    path('userProfile/<str:username>/<int:course_id>/check/', userProfileViews.checkUserIsEnrolled, name='checkUserIsEnrolled'),
+
+    path('users/<str:username>/check/', userViews.checkUserExists, name='checkUserExists'),
 
     path('assignments/moduleToCourse/', assignmentViews.assignModuleToCourse, name='assignModuleToCourse'),
     path('assignments/moduleToCourse/delete/<int:assignment_id>/', assignmentViews.deleteModuleFromCourse, name='deleteAssignment'),
