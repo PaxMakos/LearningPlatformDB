@@ -1,7 +1,7 @@
 import requests
 
 # URL of the registration endpoint
-url = "http://127.0.0.1:8000/db/register/"
+url = "http://127.0.0.1:8000/api/register/"
 
 # User data
 users = [
