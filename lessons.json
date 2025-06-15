@@ -1,0 +1,110 @@
+[
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 1,
+    "fields": {
+      "lesson_ID": 1,
+      "lesson_name": "Czym jest programowanie?",
+      "lesson_content": "lessons/1_content"
+    }
+  },
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 2,
+    "fields": {
+      "lesson_ID": 2,
+      "lesson_name": "Typy języków programowania",
+      "lesson_content": "lessons/2_content"
+    }
+  },
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 3,
+    "fields": {
+      "lesson_ID": 3,
+      "lesson_name": "Pierwszy program",
+      "lesson_content": "lessons/3_content"
+    }
+  },
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 4,
+    "fields": {
+      "lesson_ID": 4,
+      "lesson_name": "Zmienne i typy danych",
+      "lesson_content": "lessons/4_content"
+    }
+  },
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 5,
+    "fields": {
+      "lesson_ID": 5,
+      "lesson_name": "Instrukcje warunkowe",
+      "lesson_content": "lessons/5_content"
+    }
+  },
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 6,
+    "fields": {
+      "lesson_ID": 6,
+      "lesson_name": "Pętle w Pythonie",
+      "lesson_content": "lessons/6_content"
+    }
+  },
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 7,
+    "fields": {
+      "lesson_ID": 7,
+      "lesson_name": "Wprowadzenie do algorytmów",
+      "lesson_content": "lessons/7_content"
+    }
+  },
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 8,
+    "fields": {
+      "lesson_ID": 8,
+      "lesson_name": "Schematy blokowe",
+      "lesson_content": "lessons/8_content"
+    }
+  },
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 9,
+    "fields": {
+      "lesson_ID": 9,
+      "lesson_name": "Algorytm liniowy i warunkowy",
+      "lesson_content": "lessons/9_content"
+    }
+  },
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 10,
+    "fields": {
+      "lesson_ID": 10,
+      "lesson_name": "Sortowanie i wyszukiwanie",
+      "lesson_content": "lessons/10_content"
+    }
+  },
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 11,
+    "fields": {
+      "lesson_ID": 11,
+      "lesson_name": "Złożoność obliczeniowa",
+      "lesson_content": "lessons/11_content"
+    }
+  },
+  {
+    "model": "LearningPlatformDB.lesson",
+    "pk": 12,
+    "fields": {
+      "lesson_ID": 12,
+      "lesson_name": "Rekurencja i algorytmy dziel i zwyciężaj",
+      "lesson_content": "lessons/12_content"
+    }
+  }
+]
