@@ -117,7 +117,7 @@ def deleteModule(request, module_id):
 def getModuleLessons(request, module_id):
     try:
         module = Module.objects.get(module_ID=module_id)
-        moduleLessons = ModuleLesson.objects.filter(module=module)
+        moduleLessons = ModuleLesson.objects.filter(module=module).order_by('order_number')
 
         moduleLesson_list = [
             {

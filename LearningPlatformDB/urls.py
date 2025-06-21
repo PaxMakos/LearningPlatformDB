@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.conf.urls.static import static
 from django.urls import path
 from .views import authViews, courseViews, moduleViews, lessonViews, quizViews, questionViews, userProfileViews, \
     assignmentViews, userViews
@@ -52,7 +54,7 @@ urlpatterns = [
     path('userProfile/<str:username>/courses/', userProfileViews.getUserCourses, name='getUserProfileCourses'),
     path('userProfile/enroll/', userProfileViews.enrollUserInCourse, name='enrollInCourse'),
     path('userProfile/unenroll/<int:user_profile_id>/<int:course_id>/', userProfileViews.deleteUserFromCourse, name='unenrollFromCourse'),
-    path('userProfile/updateProgress/<int:user_profile_id>/<int:course_id>/', userProfileViews.updateUserInCourse, name='updateUserProgress'),
+    path('userProfile/updateProgress/<str:username>/<int:course_id>/', userProfileViews.updateUserInCourse, name='updateUserProgress'),
     path('userProfile/<str:username>/<int:course_id>/check/', userProfileViews.checkUserIsEnrolled, name='checkUserIsEnrolled'),
 
     path('users/<str:username>/check/', userViews.checkUserExists, name='checkUserExists'),
@@ -66,4 +68,4 @@ urlpatterns = [
     path('assignments/quizToCourse/', assignmentViews.assignQuizToCourse, name='assignQuizToCourse'),
     path('assignments/quizToCourse/delete/<int:course_id>/<int:quiz_id>/', assignmentViews.deleteQuizFromCourse, name='deleteQuizAssignment'),
     path('assignments/quizToCourse/update/<int:course_id>/<int:quiz_id>/', assignmentViews.updateQuizToCourse, name='updateQuizAssignment')
-]
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

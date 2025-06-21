@@ -141,7 +141,7 @@ def deleteCourse(request, course_id):
 def getCourseModules(request, course_id):
     try:
         course = Course.objects.get(course_ID=course_id)
-        courseModules = CourseModule.objects.filter(course=course)
+        courseModules = CourseModule.objects.filter(course=course).order_by('order_number')
 
         module_list = [
             {
@@ -164,7 +164,7 @@ def getCourseModules(request, course_id):
 def getCourseQuizzes(request, course_id):
     try:
         course = Course.objects.get(course_ID=course_id)
-        courseQuizzes = CourseQuiz.objects.filter(course=course)
+        courseQuizzes = CourseQuiz.objects.filter(course=course).order_by('order_number')
 
         quiz_list = [
             {
@@ -187,8 +187,8 @@ def getCourseQuizzes(request, course_id):
 def getCourseElements(request, course_id):
     try:
         course = Course.objects.get(course_ID=course_id)
-        courseModules = CourseModule.objects.filter(course=course)
-        courseQuizzes = CourseQuiz.objects.filter(course=course)
+        courseModules = CourseModule.objects.filter(course=course).order_by('order_number')
+        courseQuizzes = CourseQuiz.objects.filter(course=course).order_by('order_number')
 
         elements = []
 

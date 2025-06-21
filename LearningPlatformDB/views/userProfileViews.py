@@ -2,9 +2,11 @@ from django.contrib.auth.models import User
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
+from django.db.models import Count
 from datetime import date
+import json
 
-from LearningPlatformDB.models import UserProfile, Course, Enrollment
+from LearningPlatformDB.models import UserProfile, Course, Enrollment, Module, CourseModule, ModuleLesson
 
 
 @require_http_methods(["POST"])
@@ -156,14 +158,19 @@ def enrollUserInCourse(request):
 
 @require_http_methods(["PUT"])
 @csrf_exempt
-def updateUserInCourse(request):
+def updateUserInCourse(request, username, course_id):
     try:
-        userProfile_id = request.POST.get('userProfile_ID')
-        course_id = request.POST.get('course_ID')
-        user_progress = int(request.POST.get('user_progress', 0))
+        user = User.objects.get(username=username)
+        userProfile = UserProfile.objects.get(user=user)
+        try:
+            data = json.loads(request.body)
+            user_progress = int(data.get('user_progress', 0))
+        except (ValueError, TypeError):
+            user_progress = 0
+        print(user_progress)
         user_progress_details = request.POST.get('user_progress_details', "{}")
 
-        enrollment = Enrollment.objects.get(user__userProfile_ID=userProfile_id, course__course_ID=course_id)
+        enrollment = Enrollment.objects.get(user__userProfile_ID=userProfile.userProfile_ID, course__course_ID=course_id)
 
         if user_progress:
             enrollment.user_progress = user_progress
@@ -211,8 +218,10 @@ def getUserCourses(request, username):
             {
                 "course_ID": enrollment.course.course_ID,
                 "course_name": enrollment.course.course_name,
+                "lesson_count": get_lesson_count(enrollment.course.course_ID),
                 "enrollment_date": enrollment.enrollment_date,
                 "user_progress": enrollment.user_progress,
+                "user_progress_percent": (100 * enrollment.user_progress // get_lesson_count(enrollment.course.course_ID) if get_lesson_count(enrollment.course.course_ID) > 0 else 0),
                 "user_progress_details": enrollment.user_progress_details
             }
             for enrollment in enrollments
@@ -230,8 +239,11 @@ def checkUserIsEnrolled(request, username, course_id):
         enrollments = Enrollment.objects.filter(user=userProfile)
         course_ids = [enrollment.course.course_ID for enrollment in enrollments]
         if course_id in course_ids:
+            enrollment = enrollments.filter(course=course_id).first()
             return JsonResponse({
-                "enrolled": True
+                "enrolled": True,
+                "progress": enrollment.user_progress,
+                "progress_percentage": (100 * enrollment.user_progress // get_lesson_count(enrollment.course.course_ID) if get_lesson_count(enrollment.course.course_ID) > 0 else 0),
             })
         else:
             return JsonResponse({
@@ -241,3 +253,10 @@ def checkUserIsEnrolled(request, username, course_id):
         return JsonResponse({
             "error": e
         })
+
+
+def get_lesson_count(course_id):
+    lesson_count = ModuleLesson.objects.filter(
+        module__in=CourseModule.objects.filter(course__course_ID=course_id).values('module')
+    ).count()
+    return lesson_count
