@@ -4,8 +4,8 @@
         "pk": 1,
         "fields": {
             "module_ID": 1,
-            "module_name": "Wprowadzenie do programowania",
-            "module_description": "Podstawowe pojęcia programowania."
+            "module_name": "Demo",
+            "module_description": "Demo"
         }
     },
     {
@@ -13,8 +13,8 @@
         "pk": 2,
         "fields": {
             "module_ID": 2,
-            "module_name": "Podstawy Python",
-            "module_description": "Nauka podstaw języka Python."
+            "module_name": "Podstawy programowania",
+            "module_description": "Nauka podstaw programowania z użyciem języka Python."
         }
     },
     {

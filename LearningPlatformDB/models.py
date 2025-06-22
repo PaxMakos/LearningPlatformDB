@@ -42,7 +42,7 @@ def lessonUploadTo(instance, filename):
 class Lesson(models.Model):
     lesson_ID = models.IntegerField(unique=True, primary_key=True)
     lesson_name = models.CharField(max_length=100)
-    lesson_content = models.FileField(upload_to=lessonUploadTo)
+    lesson_content = models.URLField()
 
     def save(self, *args, **kwargs):
         if not self.lesson_ID:

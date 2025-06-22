@@ -4,8 +4,8 @@
     "pk": 1,
     "fields": {
       "lesson_ID": 1,
-      "lesson_name": "Czym jest programowanie?",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_name": "Demo",
+      "lesson_content": "https://learning-platform-lessons.s3.amazonaws.com/media/1/lesson.md"
     }
   },
   {
@@ -13,8 +13,8 @@
     "pk": 2,
     "fields": {
       "lesson_ID": 2,
-      "lesson_name": "Typy języków programowania",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_name": "Wstęp od algorytmów",
+      "lesson_content": "https://learning-platform-lessons.s3.amazonaws.com/media/2/lesson.md"
     }
   },
   {
@@ -22,8 +22,8 @@
     "pk": 3,
     "fields": {
       "lesson_ID": 3,
-      "lesson_name": "Pierwszy program",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_name": "Instrukcje warunkowe",
+      "lesson_content": "https://learning-platform-lessons.s3.amazonaws.com/media/3/lesson.md"
     }
   },
   {
@@ -31,8 +31,8 @@
     "pk": 4,
     "fields": {
       "lesson_ID": 4,
-      "lesson_name": "Zmienne i typy danych",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_name": "Pętle",
+      "lesson_content": "https://learning-platform-lessons.s3.amazonaws.com/media/4/lesson.md"
     }
   },
   {
@@ -40,8 +40,8 @@
     "pk": 5,
     "fields": {
       "lesson_ID": 5,
-      "lesson_name": "Instrukcje warunkowe",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_name": "Demo 2",
+      "lesson_content": "https://learning-platform-lessons.s3.amazonaws.com/media/5/lesson.md"
     }
   },
   {
@@ -49,8 +49,8 @@
     "pk": 6,
     "fields": {
       "lesson_ID": 6,
-      "lesson_name": "Pętle w Pythonie",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_name": "Demo 3",
+      "lesson_content": "https://learning-platform-lessons.s3.amazonaws.com/media/6/lesson.md"
     }
   },
   {
@@ -58,8 +58,8 @@
     "pk": 7,
     "fields": {
       "lesson_ID": 7,
-      "lesson_name": "Wprowadzenie do algorytmów",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_name": "Podsumowanie",
+      "lesson_content": "https://learning-platform-lessons.s3.amazonaws.com/media/7/lesson.md"
     }
   },
   {
@@ -68,7 +68,7 @@
     "fields": {
       "lesson_ID": 8,
       "lesson_name": "Schematy blokowe",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_content": "http://localhost:8000/media/1/lesson.md"
     }
   },
   {
@@ -77,7 +77,7 @@
     "fields": {
       "lesson_ID": 9,
       "lesson_name": "Algorytm liniowy i warunkowy",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_content": "http://localhost:8000/media/1/lesson.md"
     }
   },
   {
@@ -86,7 +86,7 @@
     "fields": {
       "lesson_ID": 10,
       "lesson_name": "Sortowanie i wyszukiwanie",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_content": "http://localhost:8000/media/1/lesson.md"
     }
   },
   {
@@ -95,7 +95,7 @@
     "fields": {
       "lesson_ID": 11,
       "lesson_name": "Złożoność obliczeniowa",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_content": "http://localhost:8000/media/1/lesson.md"
     }
   },
   {
@@ -104,7 +104,7 @@
     "fields": {
       "lesson_ID": 12,
       "lesson_name": "Rekurencja i algorytmy dziel i zwyciężaj",
-      "lesson_content": "lessons/2/Welcome_file.md"
+      "lesson_content": "http://localhost:8000/media/1/lesson.md"
     }
   }
 ]

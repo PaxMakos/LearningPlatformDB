@@ -43,7 +43,7 @@ def getAllLessons(request):
             {
                 "lesson_ID": lesson.lesson_ID,
                 "lesson_name": lesson.lesson_name,
-                "lesson_content": lesson.lesson_content.url if lesson.lesson_content else None
+                "lesson_content": lesson.lesson_content if lesson.lesson_content else None
             }
             for lesson in lessons
         ]
@@ -60,7 +60,7 @@ def getLesson(request, lesson_id):
         lesson_data = {
             "lesson_ID": lesson.lesson_ID,
             "lesson_name": lesson.lesson_name,
-            "lesson_content": lesson.lesson_content.url if lesson.lesson_content else None
+            "lesson_content": lesson.lesson_content if lesson.lesson_content else None
         }
         return JsonResponse(lesson_data, status=200)
     except Lesson.DoesNotExist:
@@ -69,33 +69,35 @@ def getLesson(request, lesson_id):
         return JsonResponse({"error": str(e)}, status=400)
 
 
-@require_http_methods(["POST"])
+from django.views.decorators.http import require_http_methods
+from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
+import json
+
+@require_http_methods(["PUT"])
 @csrf_exempt
 def updateLesson(request, lesson_id):
     try:
-        name = request.POST.get('name')
-        content = request.FILES.get('content')
+        data = json.loads(request.body)
+
+        name = data.get('lesson_name')
+        content_url = data.get('lesson_content')
 
         lesson = Lesson.objects.get(lesson_ID=lesson_id)
 
         if name:
             lesson.lesson_name = name
-        if content:
-            os.remove(path=lesson.lesson_content.path)
-
-            lesson.lesson_content = content
+        if content_url:
+            lesson.lesson_content = content_url
 
         lesson.save()
 
         return JsonResponse({"message": "Lesson updated successfully"}, status=200)
+
     except Lesson.DoesNotExist:
         return JsonResponse({"error": "Lesson not found"}, status=404)
-    except KeyError as e:
-        return JsonResponse({"error": f"Missing field: {str(e)}"}, status=400)
-    except ValueError as e:
-        return JsonResponse({"error": f"Invalid value: {str(e)}"}, status=400)
-    except TypeError as e:
-        return JsonResponse({"error": f"Type error: {str(e)}"}, status=400)
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "Invalid JSON format"}, status=400)
     except Exception as e:
         return JsonResponse({"error": str(e)}, status=400)
 
